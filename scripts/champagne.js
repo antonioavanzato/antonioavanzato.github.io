@@ -38,7 +38,7 @@
   var isHome = page === 'home';
   if (!document.querySelector('.hx-menu-btn')) {
     var items = [
-      ['portfolio.html', 'Работы', 'portfolio'],
+      ['portfolio.html', 'Кейсы', 'portfolio'],
       ['pricing.html', 'Цены', 'pricing'],
       [isHome ? '#process' : 'index.html#process', 'Процесс', ''],
       ['contacts.html', 'Контакты', 'contacts']
