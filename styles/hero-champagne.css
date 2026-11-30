@@ -319,9 +319,6 @@ body[data-page="home"] .footer a:hover { color: var(--hx-acc); }
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 70%, transparent 96%); mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 70%, transparent 96%); }
 .hz-final-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; opacity: .32; filter: grayscale(.3) contrast(1.1); transform: scale(calc(1.2 - var(--fp, 0) * .2)); }
 .hz-final-bg::after { content: ""; position: absolute; inset: -2px; background: linear-gradient(180deg, var(--hx-bg) 0%, rgba(11,11,12,.55) 30%, rgba(11,11,12,.7) 70%, var(--hx-bg) 100%); }
-/* луч света идёт за курсором */
-.hz-final-light { position: absolute; inset: 0; z-index: -1; pointer-events: none; mix-blend-mode: soft-light;
-  background: radial-gradient(520px circle at var(--lx, 70%) var(--ly, 45%), rgba(232,214,176,.55), transparent 65%); transition: background .2s; }
 .hz-final-in { position: relative; width: 100%; }
 .hz-final-t { margin: 0; font-weight: 600; font-size: clamp(52px, 10vw, 168px); line-height: .92; letter-spacing: -.06em; }
 .hz-final-t span { display: block; }
@@ -342,7 +339,6 @@ body[data-page="home"] .hz-foot .footer { margin: 0; padding: 0; border: 0; disp
   .hz-final-t .hz-l1[data-hz], .hz-final-t .hz-l2[data-hz] { transform: translateY(30px); }
   .hz-final-cta { width: 100%; }
   .hz-final-cta .hx-btn, .hz-final-cta .hx-ghost { flex: 1 1 100%; justify-content: space-between; }
-  .hz-final-light { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hz-final-bg img { transform: none; }

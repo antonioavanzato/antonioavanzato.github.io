@@ -136,24 +136,11 @@
   frame();
 })();
 
-/* ---------- финал: луч за курсором и медленный наезд на кадр ---------- */
+/* ---------- финал: медленный наезд на кадр ---------- */
 (function () {
   'use strict';
   var fin = document.querySelector('.hz-final');
   if (!fin || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  if (window.matchMedia('(hover: hover)').matches) {
-    var raf = 0, ex = 0, ey = 0;
-    fin.addEventListener('pointermove', function (e) {
-      ex = e.clientX; ey = e.clientY;
-      if (raf) return;
-      raf = requestAnimationFrame(function () {
-        raf = 0;
-        var r = fin.getBoundingClientRect();
-        fin.style.setProperty('--lx', (ex - r.left) + 'px');
-        fin.style.setProperty('--ly', (ey - r.top) + 'px');
-      });
-    });
-  }
   var t = false;
   function f() {
     t = false;
