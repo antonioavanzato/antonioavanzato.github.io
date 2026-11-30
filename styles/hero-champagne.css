@@ -312,9 +312,11 @@ body[data-page="home"] .footer a:hover { color: var(--hx-acc); }
 
 /* ---------- финал: полноэкранная сцена вместо карточки ---------- */
 .hz-final { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; font-family: var(--hx-font); color: #fff; padding: 140px 0 clamp(96px, 12vw, 180px); isolation: isolate; }
-.hz-final-bg { position: absolute; inset: 0; z-index: -2; }
+.hz-final-bg { position: absolute; inset: 0; z-index: -2; overflow: hidden;
+  /* кадр растворяется к краям: при наезде он не может выглянуть полоской снизу */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 70%, transparent 96%); mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 70%, transparent 96%); }
 .hz-final-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; opacity: .32; filter: grayscale(.3) contrast(1.1); transform: scale(calc(1.2 - var(--fp, 0) * .2)); }
-.hz-final-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--hx-bg) 0%, rgba(11,11,12,.55) 30%, rgba(11,11,12,.7) 70%, var(--hx-bg) 100%); }
+.hz-final-bg::after { content: ""; position: absolute; inset: -2px; background: linear-gradient(180deg, var(--hx-bg) 0%, rgba(11,11,12,.55) 30%, rgba(11,11,12,.7) 70%, var(--hx-bg) 100%); }
 /* луч света идёт за курсором */
 .hz-final-light { position: absolute; inset: 0; z-index: -1; pointer-events: none; mix-blend-mode: soft-light;
   background: radial-gradient(520px circle at var(--lx, 70%) var(--ly, 45%), rgba(232,214,176,.55), transparent 65%); transition: background .2s; }
