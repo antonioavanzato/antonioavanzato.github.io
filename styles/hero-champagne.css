@@ -362,3 +362,50 @@ body[data-page="home"] .hz-foot .footer { margin: 0; padding: 0; border: 0; disp
   .hz-services .hz-svc-arr { grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .hz-services a:hover .ic-a { animation: none; } .hz-services a:hover .hz-ic { transform: none; } }
+
+/* ---------- тексты-дополнения ---------- */
+.hz-who { margin: 24px 0 0 auto; max-width: 520px; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.5); }
+.hz-services p b { color: var(--hx-acc); font-weight: 500; white-space: nowrap; }
+.hz-lede a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(232,214,176,.5); }
+.hz-lede a:hover { color: var(--hx-acc); }
+
+/* ---------- результаты ---------- */
+.hz-results { padding-top: 0; }
+.hz-res { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.hz-res a { position: relative; height: 100%; box-sizing: border-box; min-height: 300px; padding: 32px 28px; border-radius: 22px; display: flex; flex-direction: column; color: #fff; text-decoration: none;
+  background: linear-gradient(160deg, rgba(40,38,36,.5), rgba(14,13,12,.6)); border: 1px solid rgba(255,255,255,.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  transition: transform .6s var(--hx-out), border-color .4s, box-shadow .6s; }
+.hz-res a:hover, .hz-res a:focus-visible { transform: translateY(-6px); border-color: rgba(232,214,176,.4); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 30px 60px -30px var(--hx-glow); }
+.hz-res b { font-weight: 600; font-size: clamp(56px, 6vw, 96px); line-height: 1; letter-spacing: -.05em; color: var(--hx-acc); text-shadow: 0 0 40px var(--hx-glow); }
+.hz-res sup { font-size: .32em; letter-spacing: 0; vertical-align: .9em; margin-left: 2px; }
+.hz-res-q { margin-top: 20px; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.75); }
+.hz-res-p { margin-top: auto; padding-top: 24px; display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.45); transition: color .3s, gap .4s var(--hx-out); }
+.hz-res a:hover .hz-res-p { color: var(--hx-acc); gap: 14px; }
+
+/* ---------- вопросы ---------- */
+.hz-faq-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 120px); align-items: start; }
+.hz-faq-list { border-top: 1px solid rgba(255,255,255,.12); }
+.hz-q { border-bottom: 1px solid rgba(255,255,255,.12); }
+.hz-q summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 0; min-height: 44px; }
+.hz-q summary::-webkit-details-marker { display: none; }
+.hz-q h3 { margin: 0; font-weight: 600; font-size: clamp(20px, 1.8vw, 26px); letter-spacing: -.03em; transition: color .3s; }
+.hz-q summary:hover h3 { color: var(--hx-acc); }
+.hz-q-i { position: relative; flex: 0 0 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.16); transition: background .4s, border-color .4s, transform .6s var(--hx-ease); }
+.hz-q-i::before, .hz-q-i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; margin: -.75px 0 0 -7px; background: currentColor; }
+.hz-q-i::after { transform: rotate(90deg); transition: transform .5s var(--hx-ease); }
+.hz-q[open] .hz-q-i { background: var(--hx-acc); border-color: var(--hx-acc); color: #0b0b0c; }
+.hz-q[open] .hz-q-i::after { transform: rotate(0); }
+.hz-q p { margin: 0; padding: 0 64px 30px 0; max-width: 640px; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,.62); }
+.hz-q[open] p { animation: hzQ .6s var(--hx-out); }
+.hz-q summary:focus-visible { outline: 2px solid var(--hx-acc); outline-offset: 4px; border-radius: 8px; }
+@keyframes hzQ { from { opacity: 0; transform: translateY(-8px); } }
+.hz-faq + .hz-final { padding-top: 60px; }
+
+@media (max-width: 1279px) { .hz-res { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1023px) {
+  .hz-who { margin-left: 0; }
+  .hz-faq-grid { grid-template-columns: 1fr; }
+  .hz-q p { padding-right: 0; }
+}
+@media (max-width: 560px) { .hz-res { grid-template-columns: 1fr; } .hz-res a { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .hz-q[open] p { animation: none; } .hz-res a:hover { transform: none; } }
