@@ -38,12 +38,11 @@
   var isHome = page === 'home';
   if (!document.querySelector('.hx-menu-btn')) {
     var items = [
-      ['portfolio.html', 'Кейсы', 'portfolio'],
-      ['pricing.html', 'Цены', 'pricing'],
-      [isHome ? '#process' : 'index.html#process', 'Процесс', ''],
-      ['contacts.html', 'Контакты', 'contacts']
-    ];
-    if (!isHome) items.unshift(['index.html', 'Главная', 'home']);
+  ['index.html', 'Главная', 'home'],
+  ['portfolio.html', 'Кейсы', 'portfolio'],
+  ['pricing.html', 'Цены', 'pricing'],
+  ['contacts.html', 'Контакты', 'contacts']
+];
     var lis = items.map(function (it, i) {
       var cur = it[2] && it[2] === page ? ' aria-current="page"' : '';
       return '<li style="--i:' + i + '"><a href="' + it[0] + '"' + cur + '><em>0' + (i + 1) + '</em>' + it[1] + '</a></li>';
