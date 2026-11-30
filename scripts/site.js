@@ -24,39 +24,6 @@
     } catch (e) {}
   }
 
-  var PAGES = [
-    { id: 'home',      label: 'Главная',   href: '/' },
-    { id: 'portfolio', label: 'Кейсы', href: 'portfolio.html' },
-    { id: 'pricing',   label: 'Прайс',      href: 'pricing.html' },
-    { id: 'contacts',  label: 'Контакты',  href: 'contacts.html' }
-  ];
-  var current = document.body.getAttribute('data-page') || 'home';
-
-  // caseUrl — если у работы есть страница-разбор, карточка ведёт на неё
-  // (внутренний переход со шторкой), а живой сайт открывается уже с кейса.
-  // Работы без caseUrl по-прежнему открывают сайт в новой вкладке.
-  var PORTFOLIO = [
-    { href:'https://velaatrips.com',     caseUrl:'case-velaa-trips.html',    title:'Velaa Trips',      desc:'туристическое агентство на Мальдивах', size:'tall',
-      src:'images/velaa_trips.webp?v=5' },
-    { href:'https://darialukianova.com', caseUrl:'case-daria-lukianova.html', title:'Дарья Лукьянова',  desc:'преподаватель из Казани',  size:'',
-      src:'images/darialukianova.webp?v=5' },
-    { href:'https://avanzato.ru',        caseUrl:'case-avanzato.html',        title:'Avanzato',         desc:'фотограф из Казани',     size:'',
-      src:'images/avanzato.webp?v=5' },
-    { href:'https://portanobile.com',    caseUrl:'case-porta-nobile.html', title:'Porta Nobile',     desc:'люксовая фурнитура в Москве',      size:'tall',
-      src:'images/portanobile.webp?v=6' },
-    { href:'https://medfitclub.ru',      caseUrl:'case-medical-fitness.html', title:'Medical Fitness',  desc:'центр реабилитации в Москве',      size:'',
-      src:'images/medfit.webp?v=5' },
-    { href:'https://alga-tour.com',      caseUrl:'case-alga.html', title:'ALGA',             desc:'туристическое агентство на Мальдивах', size:'',
-      src:'images/alga_tour.webp' },
-    { href:'https://maldives-elite.ru',  caseUrl:'case-maldives-elite.html', title:'Maldives Elite',   desc:'туристическое агентство на Мальдивах', size:'tall',
-      src:'images/maldives_elite.webp' },
-    { href:'https://yanapro.ru',         caseUrl:'case-yana-samoylova.html', title:'Яна Самойлова',    desc:'фитнес-тренер в Казани',           size:'',
-      src:'images/yanapro.webp' },
-    { href:'https://oporasamitovva.ru',   caseUrl:'case-opora.html', title:'ОПОРА',            desc:'бухгалтерия и управленческий учёт в Казани', size:'',
-      src:'images/opora.webp' }
-  ];
-  window.AVW_PORTFOLIO = PORTFOLIO;
-
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- запрет зума на мобильных ---------- */
@@ -90,120 +57,23 @@
     }, { passive: false });
   })();
 
-  /* ---------- sliding nav indicator ---------- */
-  function setupNavIndicator(navwrap) {
-    var navLinks = navwrap.querySelector('.nav-links');
-    if (!navLinks) return;
-    var ind = document.createElement('span');
-    ind.className = 'nav-ind';
-    navLinks.insertBefore(ind, navLinks.firstChild);
-    var linkEls = [].slice.call(navLinks.querySelectorAll('.link'));
-    function activeEl() { return navLinks.querySelector('.link.active'); }
-    function moveTo(el) {
-      if (!el) { navLinks.classList.remove('ind-on'); return; }
-      navLinks.classList.add('ind-on');
-      ind.style.transform = 'translateX(' + el.offsetLeft + 'px)';
-      ind.style.width = el.offsetWidth + 'px';
-    }
-    linkEls.forEach(function (el) {
-      el.addEventListener('mouseenter', function () { moveTo(el); });
-    });
-    navLinks.addEventListener('mouseleave', function () { moveTo(activeEl()); });
-    requestAnimationFrame(function () { moveTo(activeEl()); });
-    window.addEventListener('resize', function () {
-      moveTo(navLinks.matches(':hover') ? null : activeEl());
-    });
-  }
-
   /* ---------- chrome ---------- */
-  function buildChrome() {
-    var bar = document.createElement('div');
-    bar.className = 'scrollbar';
-    document.body.appendChild(bar);
-
-    // Ссылка «к содержимому»: не видна, пока на неё не встанут табом.
-    // Идёт первой в DOM, чтобы быть самым первым интерактивным элементом.
+  // Ссылка «к содержимому»: не видна, пока на неё не встанут табом,
+  // и идёт первой в DOM. Меню сайта строит scripts/champagne.js.
+  (function () {
     var skip = document.createElement('a');
     skip.className = 'skip-link';
     skip.href = '#main';
     skip.textContent = 'Перейти к содержимому';
     document.body.insertBefore(skip, document.body.firstChild);
-
-    var navwrap = document.createElement('div');
-    navwrap.className = 'navwrap';
-    var links = PAGES.map(function (p) {
-      return '<a class="link' + (p.id === current ? ' active' : '') + '" href="' + p.href + '">' + p.label + '</a>';
-    }).join('');
-    var mlinks = PAGES.map(function (p, i) {
-      return '<a class="mlink' + (p.id === current ? ' active' : '') + '" style="--i:' + i + '" href="' + p.href + '">' +
-        '<span class="mlink-t">' + p.label + '</span></a>';
-    }).join('');
-    navwrap.innerHTML = '<nav class="nav" aria-label="Навигация">' +
-      '<div class="nav-links">' + links + '</div>' +
-      '<button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="mobnav">' +
-      '<span></span><span></span><span></span></button>' +
-      '</nav>';
-    // Шапка визуально сверху, поэтому и в DOM она должна идти сверху:
-    // раньше она добавлялась в конец body и порядок обхода табом расходился
-    // с тем, что человек видит на экране.
-    document.body.insertBefore(navwrap, skip.nextSibling);
-
-    var mob = document.createElement('div');
-    mob.className = 'mobnav';
-    mob.id = 'mobnav';
-    mob.setAttribute('tabindex', '-1');
-    mob.innerHTML = '<div class="mobnav-inner">' +
-      '<nav class="mobnav-links" aria-label="Мобильное меню">' + mlinks + '</nav>' +
-      '</div>';
-    document.body.appendChild(mob);
-
-    var burger = navwrap.querySelector('.burger');
-    function setNav(open) {
-      document.body.classList.toggle('nav-open', open);
-      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      document.documentElement.style.overflow = open ? 'hidden' : '';
-      if (open) {
-        // фокус на контейнер, а не на первый пункт — иначе мобильные браузеры
-        // рисуют свою рамку выделения поверх ссылки
-        mob.focus({ preventScroll: true });
-      } else if (document.activeElement && mob.contains(document.activeElement)) {
-        burger.focus();
-      }
-    }
-    burger.addEventListener('click', function () { setNav(!document.body.classList.contains('nav-open')); });
-    mob.addEventListener('click', function (e) { if (e.target.closest('a')) setNav(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 720) setNav(false); });
-
-    return bar;
-  }
-  var scrollbar = buildChrome();
-  var navwrapEl = document.querySelector('.navwrap');
+  })();
   var ambientEl = document.querySelector('.ambient');
 
   function onScrollProgress() {
     var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    scrollbar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
-    if (navwrapEl) navwrapEl.classList.toggle('scrolled', h.scrollTop > 24);
     // мягкий параллакс фона: золотистые пятна смещаются медленнее скролла → ощущение глубины
     if (ambientEl && !reduceMotion) {
       ambientEl.style.transform = 'translate3d(0,' + (h.scrollTop * 0.08).toFixed(1) + 'px,0)';
-    }
-  }
-
-  /* ---------- parallax ---------- */
-  var parallaxEls = [];
-  function applyParallax() {
-    var vh = window.innerHeight;
-    for (var i = 0; i < parallaxEls.length; i++) {
-      var el = parallaxEls[i];
-      var host = el.closest('.bg-photo') || el.parentElement;
-      var rect = host.getBoundingClientRect();
-      var delta = (rect.top + rect.height / 2 - vh / 2);
-      var speed = parseFloat(el.getAttribute('data-parallax')) || 0.5;
-      var base = el.getAttribute('data-base-scale') || '1.12';
-      el.style.transform = 'translate3d(0,' + (-delta * speed * 0.12).toFixed(2) + 'px,0) scale(' + base + ')';
     }
   }
 
@@ -211,7 +81,7 @@
   function onScroll() {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(function () { onScrollProgress(); applyParallax(); ticking = false; });
+    requestAnimationFrame(function () { onScrollProgress(); ticking = false; });
   }
 
   /* ---------- reveal ---------- */
@@ -565,66 +435,6 @@
     });
   }
 
-  /* ---------- portfolio cards hover ----------
-     Чистый редакторский hover — плавный zoom и переход ч/б→цвет,
-     тонкая рамка-линия; всё на CSS. 3D-наклон убран намеренно. */
-  function setupTilt() { /* no-op: hover полностью на CSS */ }
-
-  /* ---------- portfolio render ---------- */
-  function renderPortfolio() {
-    var grid = document.getElementById('portfolio-grid');
-    if (!grid) return;
-    // если работы уже есть в разметке (SEO / no-JS) — не перерисовываем, только оживляем
-    if (!grid.querySelector('.m-item')) {
-      grid.innerHTML = PORTFOLIO.map(function (p, i) {
-        var n = (i + 1 < 10 ? '0' : '') + (i + 1);
-        // есть разбор → внутренняя ссылка (та же вкладка, стрелка «вперёд»);
-        // нет → живой сайт в новой вкладке (диагональная стрелка «наружу»)
-        var toCase = !!p.caseUrl;
-        var href = toCase ? p.caseUrl : p.href;
-        var attrs = toCase ? '' : ' target="_blank" rel="noopener noreferrer"';
-        var aria = toCase ? p.title + ' — смотреть разбор проекта' : p.title + ' — открыть сайт';
-        var arrow = toCase
-          ? '<path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'
-          : '<path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>';
-        return '<a class="m-item ' + (p.size || '') + ' reveal" data-d="' + (i % 3) + '" ' +
-          'href="' + href + '"' + attrs + ' aria-label="' + aria + '">' +
-          '<span class="m-frame"><img src="' + p.src + '" alt="Сайт ' + p.title + ' — работа Антона Аванзато" loading="lazy" decoding="async">' +
-          '<span class="m-arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none">' + arrow + '</svg></span></span>' +
-          '<span class="m-meta"><span class="m-num">' + n + '</span>' +
-          '<span class="m-txt"><b>' + p.title + '</b><i>' + p.desc + '</i></span></span></a>';
-      }).join('');
-    }
-    setupReveal();
-    setupTilt();
-  }
-
-  /* ---------- hero grid: реакция на курсор / наклон ---------- */
-  function setupHeroGrid() {
-    if (reduceMotion) return;
-    var grid = document.querySelector('.hero-grid');
-    var hero = document.querySelector('.hero');
-    if (!grid || !hero) return;
-    function setOrigin(px, py) {
-      // px,py в диапазоне -1..1 → лёгкий сдвиг точки схода
-      var x = 50 + Math.max(-1, Math.min(1, px)) * 12;
-      var y = Math.max(-1, Math.min(1, py)) * 6;
-      grid.style.perspectiveOrigin = x + '% ' + y + '%';
-    }
-    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
-      hero.addEventListener('mousemove', function (e) {
-        var r = hero.getBoundingClientRect();
-        setOrigin((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
-      });
-      hero.addEventListener('mouseleave', function () { grid.style.perspectiveOrigin = '50% 0%'; });
-    } else if (window.DeviceOrientationEvent) {
-      window.addEventListener('deviceorientation', function (e) {
-        if (e.gamma == null) return;
-        setOrigin(e.gamma / 45, 0); // наклон влево/вправо
-      });
-    }
-  }
-
   /* ---------- init ---------- */
   function setYear() {
     var y = String(new Date().getFullYear());
@@ -642,47 +452,15 @@
         }, 600);
       }); });
     }
-    setupHeroGrid();
     setYear();
-    renderPortfolio();
-    parallaxEls = [].slice.call(document.querySelectorAll('[data-parallax]'));
     setupReveal(); setupWordReveal(); setupCounters(); setupAccordion(); setupForm();
     setupMagnetic(); setupPageTransition();
-    onScrollProgress(); applyParallax();
+    onScrollProgress();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', function () {
-      parallaxEls = [].slice.call(document.querySelectorAll('[data-parallax]'));
-      onScroll();
-    }, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-})();
-
-/* ============================================================
-   AVANZATO — глобальный дизайн-ключ (на всех страницах):
-   пилюля-навигация с брендом, лента точек, маркиза ключевиков
-   ============================================================ */
-(function () {
-  'use strict';
-
-  /* бренд слева внутри пилюли */
-  (function () {
-    var nav = document.querySelector('.navwrap .nav');
-    if (!nav || nav.querySelector('.nav-brand')) return;
-    var brand = document.createElement('a');
-    brand.className = 'nav-brand';
-    brand.href = '/';
-    brand.setAttribute('translate', 'no');
-    brand.setAttribute('aria-label', 'Avanzato — на главную');
-    var logo = document.createElement('img');
-    logo.src = 'images/avanzato-logo-nav.webp';
-    logo.alt = 'Avanzato';
-    logo.width = 1401; logo.height = 161;
-    brand.appendChild(logo);
-    nav.insertBefore(brand, nav.firstChild);
-  })();
-
 })();
 
 /* ---------- Cookie notice ---------- */

@@ -5,7 +5,6 @@
    ============================================================ */
 body[data-page="pricing"] { --dotc: rgba(10,10,10,.22); }
 body[data-page="pricing"] .block { position: relative; }
-.pr-dots { background: radial-gradient(circle, var(--dotc) 1.2px, transparent 1.6px) 0 50% / 7px 4px repeat-x; }
 
 /* ---------- Первый экран ---------- */
 .pr-hero { padding: clamp(130px, 18vw, 200px) 0 0; }
