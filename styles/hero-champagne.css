@@ -413,3 +413,15 @@ body[data-page="home"] .hz-foot .footer { margin: 0; padding: 0; border: 0; disp
 }
 @media (max-width: 560px) { .hz-res { grid-template-columns: 1fr; } .hz-res a { min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .hz-q[open] p { animation: none; } .hz-res a:hover { transform: none; } }
+
+/* открытое меню: вместо капсулы «Закрыть» — аккуратный круглый крестик внутри панели */
+.hx-menu-btn { transition: top .85s var(--hx-ease), right .85s var(--hx-ease), padding .5s var(--hx-ease), background .4s, border-color .4s, gap .5s; }
+.hx-menu-label { transition: opacity .3s, max-width .5s var(--hx-ease); max-width: 80px; overflow: hidden; white-space: nowrap; }
+body.hx-open .hx-menu-btn { top: 48px; right: 48px; padding: 0; gap: 0; background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.hx-open .hx-menu-label { opacity: 0; max-width: 0; }
+body.hx-open .hx-menu-btn b { width: 44px; height: 44px; font-size: 22px; }
+body.hx-open .hx-menu-btn:hover b { box-shadow: 0 0 0 6px rgba(232,214,176,.14); }
+@media (max-width: 1023px) { body.hx-open .hx-menu-btn { top: 30px; right: 30px; } }
+@media (prefers-reduced-motion: reduce) { .hx-menu-btn, .hx-menu-label { transition: none; } }
+/* на телефоне панель почти во весь экран: стекло плотнее, чтобы текст страницы не просвечивал */
+@media (max-width: 1023px) { .hx-nav { background: linear-gradient(160deg, rgba(34,32,30,.94), rgba(12,11,10,.97)); } }
