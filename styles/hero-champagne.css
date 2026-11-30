@@ -152,3 +152,33 @@ body.hx-open .hx-nav li { opacity: 1; transform: none; transition-delay: calc(.3
   .hx-photo img { transform: none; }
   #main, .hx-nav, .hx-nav li, .hx-veil, .hx-btn, .hx-btn::before { transition: none !important; }
 }
+
+/* ---------- cookie-уведомление: тёмное матовое стекло (только главная) ----------
+   Остаётся полосой у нижнего края, как в theme.css, чтобы не перекрывать контент,
+   но парит с отступом и выглядит как панель меню. */
+body[data-page="home"] .cookie-note {
+  left: 50%; right: auto; bottom: 20px; width: min(980px, calc(100vw - 40px)); box-sizing: border-box;
+  padding: 16px 16px 16px 28px; border-radius: 22px; border: 1px solid rgba(255,255,255,.1);
+  font-family: var(--hx-font); color: #fff;
+  background: linear-gradient(160deg, rgba(40,38,36,.62), rgba(14,13,12,.74));
+  -webkit-backdrop-filter: blur(30px) saturate(140%); backdrop-filter: blur(30px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 30px 70px -20px rgba(0,0,0,.65);
+  transform: translate(-50%, calc(100% + 40px));
+}
+body[data-page="home"] .cookie-note.is-in { transform: translate(-50%, 0); }
+body[data-page="home"] .cookie-note::before { display: none; }
+body[data-page="home"] .cookie-note .cookie-title { font-family: var(--hx-font); color: #fff; font-weight: 600; letter-spacing: -.01em; }
+body[data-page="home"] .cookie-note .cookie-title em { font-style: normal; color: var(--hx-acc); font-weight: 600; }
+body[data-page="home"] .cookie-note p { color: rgba(255,255,255,.62); font-weight: 400; }
+body[data-page="home"] .cookie-note .cookie-link { color: #fff; border-bottom-color: var(--hx-acc); }
+body[data-page="home"] .cookie-note .cookie-link:hover { color: var(--hx-acc); border-color: #fff; }
+body[data-page="home"] .cookie-note .btn { height: 44px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--hx-acc); color: #0b0b0c; font: 500 14px var(--hx-font); box-shadow: none; transition: box-shadow .4s, transform .4s var(--hx-out); }
+body[data-page="home"] .cookie-note .btn::before, body[data-page="home"] .cookie-note .btn::after { display: none; }
+body[data-page="home"] .cookie-note .btn:hover { box-shadow: 0 0 0 1px var(--hx-acc), 0 12px 36px -10px var(--hx-glow); transform: translateY(-1px); }
+body[data-page="home"] .cookie-note .cookie-more { color: rgba(255,255,255,.6); border-bottom-color: rgba(255,255,255,.2); font-family: var(--hx-font); min-height: 44px; }
+body[data-page="home"] .cookie-note .cookie-more:hover { color: #fff; border-color: #fff; }
+body[data-page="home"] .cookie-note :focus-visible { outline: 2px solid var(--hx-acc); outline-offset: 3px; }
+@media (max-width: 700px) {
+  body[data-page="home"] .cookie-note { bottom: 12px; width: calc(100vw - 24px); padding: 20px 20px calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { body[data-page="home"] .cookie-note { transition: none; } }
