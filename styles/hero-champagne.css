@@ -230,13 +230,13 @@ html:not(.js) [data-hz] { opacity: 1; transform: none; filter: none; }
 [data-words] .w { opacity: .14; transition: opacity .5s ease; }
 [data-words] .w.on { opacity: 1; }
 .hz-about .hz-lede { margin: 56px 0 0 auto; }
-.hz-services { list-style: none; margin: clamp(80px, 10vw, 140px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,.12); }
-.hz-services li { position: relative; padding: 36px 40px 8px 0; }
-.hz-services li + li { padding-left: 40px; border-left: 1px solid rgba(255,255,255,.08); }
+.hz-services { list-style: none; margin: clamp(80px, 10vw, 140px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,.12); }
+.hz-services li { position: relative; padding: 36px 28px 8px 0; }
+.hz-services li + li { padding-left: 28px; border-left: 1px solid rgba(255,255,255,.08); }
 .hz-services li::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--hx-acc); transform: scaleX(0); transform-origin: left; transition: transform 1s var(--hx-ease); }
 .hz-services li:hover::before { transform: scaleX(1); }
-.hz-services h3 { margin: 22px 0 14px; font-weight: 600; font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -.03em; }
-.hz-services p { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.6); }
+.hz-services h3 { margin: 22px 0 14px; font-weight: 600; font-size: clamp(21px, 1.7vw, 26px); letter-spacing: -.03em; }
+.hz-services p { margin: 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.6); }
 
 /* процесс: заголовок держится слева, шаги идут справа */
 .hz-process-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 120px); align-items: start; }
@@ -280,6 +280,10 @@ body[data-page="home"] .footer { border-top-color: rgba(255,255,255,.1); color: 
 body[data-page="home"] .footer a { color: rgba(255,255,255,.6); }
 body[data-page="home"] .footer a:hover { color: var(--hx-acc); }
 
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hz-services { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 24px; }
+  .hz-services li:nth-child(4) { border-left: 0; padding-left: 0; }
+}
 @media (max-width: 1023px) {
   .hz-wrap, body[data-page="home"] .block .wrap { padding: 0 20px; }
   .hz-about .hz-lede { margin-left: 0; }
