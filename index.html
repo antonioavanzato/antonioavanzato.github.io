@@ -54,7 +54,8 @@ ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
 <meta name="google-site-verification" content="9A8aCz8MgyE0naufUOvlaUCqsfR9rvQdaxbrMS2Xa_Y">
 <link rel="preload" as="font" type="font/woff2" href="fonts/onest-700-cyrillic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/onest-400-cyrillic.woff2" crossorigin>
-<link rel="preload" as="image" href="images/avanzato-logo-nav.webp">
+<link rel="preload" as="image" href="images/hero-architecture.webp" media="(min-width: 1024px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero-architecture-720.webp" media="(max-width: 1023px)" fetchpriority="high">
 <link rel="stylesheet" href="styles/fonts.css?v=20260813a">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.ico?v=3" sizes="any">
@@ -439,34 +440,61 @@ ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
 {"prerender":[{"source":"list","urls":["portfolio.html", "pricing.html", "contacts.html"],"eagerness":"moderate"}]}
 </script>
 <link rel="stylesheet" href="styles/home-photo.css?v=20261124a">
+<link rel="stylesheet" href="styles/hero-champagne.css?v=20261130a">
 </head>
 <body data-page="home">
+<button type="button" class="hx-menu-btn" aria-expanded="false" aria-controls="hx-nav" aria-label="Открыть меню"><span class="hx-menu-label">Меню</span><b aria-hidden="true">+</b></button>
+<div class="hx-veil" aria-hidden="true"></div>
+<nav class="hx-nav" id="hx-nav" aria-label="Меню сайта" aria-hidden="true">
+  <p class="hx-nav-label">Навигация</p>
+  <ul>
+    <li style="--i:0"><a href="portfolio.html"><em>01</em>Работы</a></li>
+    <li style="--i:1"><a href="pricing.html"><em>02</em>Цены</a></li>
+    <li style="--i:2"><a href="#process"><em>03</em>Процесс</a></li>
+    <li style="--i:3"><a href="contacts.html"><em>04</em>Контакты</a></li>
+  </ul>
+  <div class="hx-nav-foot">
+    <a href="https://t.me/avanzato" target="_blank" rel="noopener">Telegram ↗</a>
+    <a href="https://avanzato.ru" target="_blank" rel="noopener">Фотопортфолио ↗</a>
+  </div>
+</nav>
 <main id="main">
 
-<header class="hero" data-screen-label="Hero">
-  <div class="wrap hero-inner">
-    <div class="vf" aria-hidden="true">
-      <i class="vf-c tl"></i><i class="vf-c tr"></i><i class="vf-c bl"></i><i class="vf-c br"></i>
-      <span class="vf-exif vf-top"><b class="vf-rec"></b>AF-S&nbsp;·&nbsp;ƒ/1.8&nbsp;·&nbsp;1/125&nbsp;·&nbsp;ISO&nbsp;100</span>
-      <span class="vf-exif vf-bot">KAZAN&nbsp;·&nbsp;RAW&nbsp;·&nbsp;[&nbsp;09&nbsp;]</span>
+<header class="hx" data-screen-label="Hero">
+  <div class="hx-stage">
+    <figure class="hx-photo">
+      <div class="hx-photo-in">
+        <picture>
+          <source media="(max-width: 1023px)" srcset="images/hero-architecture-720.webp">
+          <img src="images/hero-architecture.webp" alt="Архитектурный кадр Антона Аванзато: ламели фасада на фоне неба" width="1200" height="1800" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+      <figcaption>Кадр автора · Казань</figcaption>
+    </figure>
+
+    <div class="hx-copy">
+      <p class="hx-eyebrow hx-rise"><span class="hx-dot" aria-hidden="true"></span>Веб-разработчик и фотограф · Казань</p>
+      <h1 class="hx-title"><span>Сайты,</span><span>сделанные</span><span class="hx-acc">со вкусом.</span></h1>
+      <p class="hx-lede hx-rise" style="animation-delay:.15s">Лендинги и многостраничные сайты под ключ — от брифа до запуска. От 55&nbsp;000&nbsp;₽, 5–10 дней.</p>
+      <div class="hx-cta hx-rise" style="animation-delay:.3s">
+        <a class="hx-btn" href="contacts.html"><span>Обсудить проект</span><span class="hx-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="hx-ghost" href="portfolio.html"><i aria-hidden="true"></i>Смотреть работы · 10</a>
+      </div>
     </div>
-    <h1 class="display hero-title">
-      <span class="line"><span>Сайты,</span></span>
-      <span class="line"><span>сделанные</span></span>
-      <span class="line"><span><em>со вкусом.</em></span></span>
-      </h1>
-    <p class="lede hero-lede">Объединяю эстетику профессиональной фотографии с передовыми
-      веб-технологиями. Лендинги и многостраничные сайты — от брифа до запуска под ключ.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="contacts.html">Обсудить проект
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="btn btn-ghost" href="pricing.html">Смотреть цены</a>
+
+    <div class="hx-works-head">
+      <p class="hx-eyebrow">Проекты в эфире</p>
+      <h2>10 сайтов,<br><span>которые работают.</span></h2>
     </div>
-    <div class="hero-meta">
-      <div class="stat"><b><span data-count="9">9</span></b><span>проектов в эфире</span></div>
-      <div class="stat"><b><span data-count="5" data-suffix="–10">5–10</span></b><span>дней на лендинг</span></div>
-      <div class="stat"><b>SEO</b><span>в каждом запуске</span></div>
-    </div>
+    <ul class="hx-works" aria-label="Избранные проекты">
+        <li style="--i:0"><a href="case-velaa-trips.html"><img src="images/velaa_trips.webp" alt="Сайт турагентства Velaa Trips" width="1600" height="1035" loading="lazy" decoding="async"><span>Velaa Trips</span></a></li>
+        <li style="--i:1"><a href="case-avanzato.html"><img src="images/avanzato.webp" alt="Сайт фотографа Avanzato" width="1600" height="1035" loading="lazy" decoding="async"><span>Avanzato</span></a></li>
+        <li style="--i:2"><a href="case-porta-nobile.html"><img src="images/portanobile.webp" alt="Сайт Porta Nobile" width="1600" height="1035" loading="lazy" decoding="async"><span>Porta Nobile</span></a></li>
+        <li style="--i:3"><a href="case-medical-fitness.html"><img src="images/medfit.webp" alt="Сайт клиники Medical Fitness" width="1600" height="1035" loading="lazy" decoding="async"><span>Medical Fitness</span></a></li>
+        <li style="--i:4"><a href="case-alga.html"><img src="images/alga_tour.webp" alt="Сайт ALGA" width="1600" height="1035" loading="lazy" decoding="async"><span>ALGA</span></a></li>
+    </ul>
+
+    <div class="hx-scroll" aria-hidden="true"><span class="hx-wheel"></span>Скролл</div>
   </div>
 </header>
 
@@ -686,5 +714,6 @@ ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
 
 <script src="scripts/site.js?v=20261110b"></script>
 <script src="scripts/home-photo.js?v=20261110a" defer></script>
+<script src="scripts/hero.js?v=20261130a" defer></script>
 </body>
 </html>
