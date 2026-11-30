@@ -86,20 +86,18 @@ body[data-page="home"] { overflow-x: clip; }
 .hx-btn:focus-visible, .hx-ghost:focus-visible, .hx-menu-btn:focus-visible, .hx-nav a:focus-visible { outline: 2px solid var(--hx-acc); outline-offset: 3px; }
 
 /* ---------- меню ---------- */
-.hx-menu-btn { position: fixed; top: 26px; right: 32px; z-index: 60; height: 44px; padding: 0 7px 0 20px; border-radius: 999px;
+.hx-menu-btn { position: fixed; top: 26px; right: 32px; z-index: 970; height: 44px; padding: 0 7px 0 20px; border-radius: 999px;
   border: 1px solid rgba(255,255,255,.16); background: rgba(20,20,22,.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   color: #fff; font: 400 14px var(--hx-font); display: flex; align-items: center; gap: 14px; cursor: pointer; }
 .hx-menu-btn b { width: 30px; height: 30px; border-radius: 50%; background: var(--hx-acc); color: #0b0b0c; display: grid; place-items: center; font-weight: 400; font-size: 18px; transition: transform .6s var(--hx-ease); }
 .hx-menu-btn:hover b { transform: rotate(90deg); }
 body.hx-open .hx-menu-btn b { transform: rotate(135deg); }
 
-.hx-veil { position: fixed; inset: 0; z-index: 50; background: rgba(7,7,7,.45); opacity: 0; visibility: hidden; transition: opacity .85s var(--hx-ease), visibility 0s .85s; }
+.hx-veil { position: fixed; inset: 0; z-index: 950; background: rgba(7,7,7,.45); opacity: 0; visibility: hidden; transition: opacity .85s var(--hx-ease), visibility 0s .85s; }
 body.hx-open .hx-veil { opacity: 1; visibility: visible; transition: opacity .85s var(--hx-ease); }
-#main { transition: transform .85s var(--hx-ease), border-radius .85s var(--hx-ease); transform-origin: 50% 50vh; }
-body.hx-open #main { transform: scale(.985); border-radius: 20px; overflow: hidden; }
 body.hx-open { overflow: hidden; }
 
-.hx-nav { position: fixed; top: 24px; right: 24px; bottom: 24px; z-index: 55; width: 440px; max-width: calc(100vw - 48px); box-sizing: border-box; padding: 120px 44px 40px;
+.hx-nav { position: fixed; top: 24px; right: 24px; bottom: 24px; z-index: 960; width: 440px; max-width: calc(100vw - 48px); box-sizing: border-box; padding: 120px 44px 40px;
   display: flex; flex-direction: column; border-radius: 22px; font-family: var(--hx-font); color: #fff;
   background: linear-gradient(160deg, rgba(40,38,36,.62), rgba(14,13,12,.72)); -webkit-backdrop-filter: blur(30px) saturate(140%); backdrop-filter: blur(30px) saturate(140%);
   border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 40px 80px -20px rgba(0,0,0,.6);
@@ -150,7 +148,7 @@ body.hx-open .hx-nav li { opacity: 1; transform: none; transition-delay: calc(.3
 @media (prefers-reduced-motion: reduce) {
   .hx-photo-in, .hx-photo img, .hx-rise, .hx-dot, .hx-wheel::after, .hx-ghost::before { animation: none !important; }
   .hx-photo img { transform: none; }
-  #main, .hx-nav, .hx-nav li, .hx-veil, .hx-btn, .hx-btn::before { transition: none !important; }
+  .hx-nav, .hx-nav li, .hx-veil, .hx-btn, .hx-btn::before { transition: none !important; }
 }
 
 /* ---------- cookie-уведомление: тёмное матовое стекло (только главная) ----------
