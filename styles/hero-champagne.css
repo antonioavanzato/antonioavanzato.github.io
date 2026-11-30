@@ -52,6 +52,10 @@ body[data-page="home"] { overflow-x: clip; }
 .hx-works { position: absolute; left: 56px; right: 56px; bottom: 9vh; z-index: 2; margin: 0; padding: 0; list-style: none;
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 .hx-works li { opacity: calc((var(--p) - .45 - var(--i) * .06) * 4); transform: translateY(calc(max(0, 1 - (var(--p) - .45 - var(--i) * .06) * 4) * 120px)); }
+/* невидимые слои не должны перехватывать клики: активен только видимый */
+.hx-works-head, .hx-works { pointer-events: none; }
+.hx.is-works .hx-works-head, .hx.is-works .hx-works { pointer-events: auto; }
+.hx.is-works .hx-copy { pointer-events: none; visibility: hidden; }
 .hx-works a { display: block; color: #fff; text-decoration: none; }
 .hx-works img { width: 100%; height: auto; aspect-ratio: 1600 / 1035; object-fit: cover; border-radius: 12px; display: block; box-shadow: 0 0 0 1px rgba(255,255,255,.08); transition: transform .6s var(--hx-out); }
 .hx-works a:hover img { transform: translateY(-6px); }
@@ -125,6 +129,8 @@ body.hx-open .hx-nav li { opacity: 1; transform: none; transition-delay: calc(.3
 /* ---------- планшет и телефон: без сцены, обычная вертикальная вёрстка ---------- */
 @media (max-width: 1023px) {
   .hx { height: auto; }
+  .hx-works-head, .hx-works { pointer-events: auto; }
+  .hx.is-works .hx-copy { pointer-events: auto; visibility: visible; }
   .hx-stage { position: relative; height: auto; min-height: 0; padding: 96px 20px 56px; }
   .hx-photo { position: absolute; top: 0; right: 0; bottom: auto; width: 100%; height: 70vh; opacity: .55; transform: none; }
   .hx-photo-in { -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%); mask-image: linear-gradient(180deg, #000 30%, transparent 100%); }

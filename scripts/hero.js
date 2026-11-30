@@ -11,11 +11,12 @@
     var ticking = false, visible = true;
     var update = function () {
       ticking = false;
-      if (!desk.matches || reduce) { hx.style.setProperty('--p', '0'); return; }
+      if (!desk.matches || reduce) { hx.style.setProperty('--p', '0'); hx.classList.remove('is-works'); return; }
       var r = hx.getBoundingClientRect();
       var range = hx.offsetHeight - window.innerHeight;
       var p = range > 0 ? Math.min(1, Math.max(0, -r.top / range)) : 0;
       hx.style.setProperty('--p', p.toFixed(4));
+      hx.classList.toggle('is-works', p > 0.55);
     };
     var onScroll = function () {
       if (!visible || ticking) return;
