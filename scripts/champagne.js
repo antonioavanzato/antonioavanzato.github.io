@@ -35,14 +35,14 @@
 
   /* ---------- меню: одна разметка на все страницы ---------- */
   var page = document.body.getAttribute('data-page') || '';
-  var isHome = page === 'home';
   if (!document.querySelector('.hx-menu-btn')) {
+    // одно меню на всех страницах: Главная, Кейсы, Прайс, Контакты
     var items = [
-  ['index.html', 'Главная', 'home'],
-  ['portfolio.html', 'Кейсы', 'portfolio'],
-  ['pricing.html', 'Цены', 'pricing'],
-  ['contacts.html', 'Контакты', 'contacts']
-];
+      ['index.html', 'Главная', 'home'],
+      ['portfolio.html', 'Кейсы', 'portfolio'],
+      ['pricing.html', 'Прайс', 'pricing'],
+      ['contacts.html', 'Контакты', 'contacts']
+    ];
     var lis = items.map(function (it, i) {
       var cur = it[2] && it[2] === page ? ' aria-current="page"' : '';
       return '<li style="--i:' + i + '"><a href="' + it[0] + '"' + cur + '><em>0' + (i + 1) + '</em>' + it[1] + '</a></li>';

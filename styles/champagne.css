@@ -499,3 +499,63 @@ body .section-label .num { writing-mode: horizontal-tb; text-orientation: mixed;
 body .section-label .num::before { display: none; }
 body .section-label .eyebrow { font-family: var(--hx-font); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--hx-acc); }
 body .section-label .line { flex: 0 0 64px; background: linear-gradient(90deg, var(--hx-acc), transparent); }
+
+/* ============================================================
+   Телефон: компактные кнопки, спокойная типографика, ровные отступы
+   ============================================================ */
+@media (max-width: 760px) {
+  /* кнопки: не во всю ширину, аккуратная высота 48px (палец попадает, вид лёгкий) */
+  .hx-cta, .hz-final-cta { gap: 10px; }
+  .hx-cta a, .hz-final-cta .hx-btn, .hz-final-cta .hx-ghost { flex: 0 0 auto !important; width: auto; min-height: 0; }
+  .hx-btn { height: 48px; padding: 0 6px 0 20px; gap: 12px; font-size: 15px; }
+  .hx-btn::before { right: 6px; top: 6px; width: 36px; height: 36px; }
+  .hx-arr { width: 36px; height: 36px; }
+  .hx-ghost { height: 48px; padding: 0 20px; font-size: 15px; justify-content: center !important; }
+  body .btn { min-height: 46px; padding: 12px 22px; font-size: 15px; }
+  body .hero-cta .btn, body .work-head .btn { width: auto; }
+  .hz-final-cta .hz-more { flex-basis: 100%; }
+
+  /* типографика */
+  .hx-title { font-size: clamp(40px, 11.5vw, 52px); }
+  .hx-title .hx-eyebrow, .hx-eyebrow, .hz-label { font-size: 11px; letter-spacing: .14em; }
+  .hx-lede, .hz-lede { font-size: 16px; }
+  .hz { padding: 72px 0; }
+  .hz-label { margin-bottom: 22px; }
+  .hz-label::after { display: none; }
+  .hz-h { font-size: clamp(30px, 8.4vw, 38px); }
+  .hz-manifest, .hz-reel-line { font-size: clamp(34px, 9.6vw, 42px); }
+  .hx-works-head h2 { font-size: clamp(32px, 9vw, 40px); }
+  .hz-services h3, .hz-step h3 { font-size: 22px; }
+  .hz-services a { padding: 22px 0; }
+  .hz-ic { width: 52px !important; height: 52px !important; border-radius: 16px !important; }
+  .hz-ic svg { width: 30px !important; height: 30px !important; }
+  .hz-svc-arr { width: 40px !important; height: 40px !important; }
+  .hz-res { margin-top: 36px; gap: 12px; }
+  .hz-res a { padding: 24px 22px; }
+  .hz-res b { font-size: 52px; }
+  .hz-step { min-height: 0; padding: 26px 22px; border-radius: 18px; }
+  .hz-ghost-word { font-size: 84px; }
+  .hz-q summary { padding: 20px 0; }
+  .hz-q h3 { font-size: 17px; }
+  .hz-q-i { flex-basis: 34px; height: 34px; }
+  .hz-facts { margin-top: 36px; gap: 22px 16px; }
+  .hz-facts dt { font-size: 26px; }
+  .hz-final { padding-top: 72px; padding-bottom: 120px; }
+  .hz-final-t { font-size: clamp(38px, 11vw, 52px); }
+  .hz-final-row { margin-top: 28px; gap: 22px; }
+  .hz-reel-copy { margin-top: -60px; }
+  .hz-reel-photo { height: 60vh; }
+
+  /* меню-панель на телефоне: пункты поменьше */
+  .hx-nav li a { font-size: 32px; }
+  .hx-nav { padding: 88px 26px 28px; }
+
+  /* старые страницы: заголовки и отступы */
+  body .display, body h1.display { font-size: clamp(40px, 11.5vw, 54px); line-height: 1; }
+  body .h-section { font-size: clamp(28px, 8vw, 36px); }
+  body .block { padding-top: 64px; padding-bottom: 64px; }
+  body .section-label { margin-bottom: 22px; }
+  body .section-label .eyebrow { font-size: 11px; letter-spacing: .14em; }
+  body .lede { font-size: 16px; }
+  body .cookie-note .btn { min-height: 44px; }
+}

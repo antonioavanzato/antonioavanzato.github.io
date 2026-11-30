@@ -27,7 +27,7 @@
   var PAGES = [
     { id: 'home',      label: 'Главная',   href: '/' },
     { id: 'portfolio', label: 'Кейсы', href: 'portfolio.html' },
-    { id: 'pricing',   label: 'Цены',      href: 'pricing.html' },
+    { id: 'pricing',   label: 'Прайс',      href: 'pricing.html' },
     { id: 'contacts',  label: 'Контакты',  href: 'contacts.html' }
   ];
   var current = document.body.getAttribute('data-page') || 'home';
