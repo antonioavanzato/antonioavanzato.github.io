@@ -344,3 +344,6 @@ body[data-page="home"] .hz-foot .footer { margin: 0; padding: 0; border: 0; disp
   .hz-final-bg img { transform: none; }
   .hz-final-t [data-hz] { transform: none !important; }
 }
+/* надпись над заголовком — часть H1 (ключевая фраза для поиска), визуально как раньше */
+.hx-title .hx-eyebrow { display: flex; margin: 0 0 24px; font-weight: 400; line-height: 1.4; letter-spacing: .22em; text-shadow: none; }
+.hx-copy .hx-title { margin-top: 0; }
