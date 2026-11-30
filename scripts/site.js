@@ -26,7 +26,7 @@
 
   var PAGES = [
     { id: 'home',      label: 'Главная',   href: '/' },
-    { id: 'portfolio', label: 'Портфолио', href: 'portfolio.html' },
+    { id: 'portfolio', label: 'Кейсы', href: 'portfolio.html' },
     { id: 'pricing',   label: 'Цены',      href: 'pricing.html' },
     { id: 'contacts',  label: 'Контакты',  href: 'contacts.html' }
   ];
