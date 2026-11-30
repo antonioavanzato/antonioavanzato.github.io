@@ -36,7 +36,7 @@ html body[data-page="contacts"] .c-left .lede { margin-top: 26px; max-width: 440
 .ct-btn::before {
   /* точки заливают кнопку при наведении — перекличка с панелью справа */
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: radial-gradient(circle, rgba(255,77,0,.32) 1.4px, transparent 1.9px) 0 0 / 9px 9px;
+  background: radial-gradient(circle, rgba(232, 214, 176,.32) 1.4px, transparent 1.9px) 0 0 / 9px 9px;
   clip-path: circle(0% at 30px 50%); transition: clip-path .7s cubic-bezier(.2,.7,.2,1);
 }
 .ct-btn-ic {
@@ -108,7 +108,7 @@ html body[data-page="contacts"] .c-form .field textarea:focus {
 }
 html body[data-page="contacts"] .c-form .field input.invalid,
 html body[data-page="contacts"] .c-form .field select.invalid,
-html body[data-page="contacts"] .c-form .field textarea.invalid { border-bottom-color: #ff7a59; }
+html body[data-page="contacts"] .c-form .field textarea.invalid { border-bottom-color: #e8a98f; }
 html body[data-page="contacts"] .c-form .field input:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 100px var(--ink) inset; -webkit-text-fill-color: #fff; caret-color: #fff;
 }
@@ -122,10 +122,10 @@ html body[data-page="contacts"] .c-form .field select:focus + label,
 html body[data-page="contacts"] .c-form .field select:valid + label { top: 8px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,241,234,.45); }
 html body[data-page="contacts"] .c-form .field input:focus + label,
 html body[data-page="contacts"] .c-form .field textarea:focus + label,
-html body[data-page="contacts"] .c-form .field select:focus + label { color: #ff8a52; }
+html body[data-page="contacts"] .c-form .field select:focus + label { color: #e8d6b0; }
 html body[data-page="contacts"] .c-form .field select:invalid:not(:focus) + label.lbl-static { top: 26px; font-size: 15px; letter-spacing: 0; text-transform: none; color: rgba(244,241,234,.55); }
 html body[data-page="contacts"] .c-form .field-row { gap: 24px; }
-html body[data-page="contacts"] .c-form .field-err { color: #ff8a6a; margin-left: 0; }
+html body[data-page="contacts"] .c-form .field-err { color: #e8c9a6; margin-left: 0; }
 
 /* переключатель Telegram / Телефон */
 html body[data-page="contacts"] .c-method { margin: 18px 0 2px; background: rgba(244,241,234,.08); }
@@ -138,8 +138,8 @@ html body[data-page="contacts"] .c-consent { color: rgba(244,241,234,.6); margin
 html body[data-page="contacts"] .c-consent-box { background: transparent; border-color: rgba(244,241,234,.3); }
 html body[data-page="contacts"] .c-consent input:checked + .c-consent-box { background: var(--accent); border-color: var(--accent); }
 html body[data-page="contacts"] .c-consent-box svg { color: #fff; }
-html body[data-page="contacts"] .c-consent-txt a { color: #ff8a52; }
-html body[data-page="contacts"] .c-consent.invalid .c-consent-box { border-color: #ff7a59; }
+html body[data-page="contacts"] .c-consent-txt a { color: #e8d6b0; }
+html body[data-page="contacts"] .c-consent.invalid .c-consent-box { border-color: #e8a98f; }
 html body[data-page="contacts"] .c-submit { background: var(--accent); border-color: var(--accent); color: #fff; }
 html body[data-page="contacts"] .c-submit:hover { background: #fff; border-color: #fff; color: var(--ink); }
 html body[data-page="contacts"] .c-submit[disabled] { background: rgba(244,241,234,.1); color: rgba(244,241,234,.45); }

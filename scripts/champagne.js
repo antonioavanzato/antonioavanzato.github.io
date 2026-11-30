@@ -1,5 +1,6 @@
-/* Первый экран главной: прогресс скролла для сцены и меню на матовом стекле.
-   Без библиотек. Подключается только на index.html. */
+/* Тема «шампань» для всего сайта: меню на матовом стекле (вставляется на каждой
+   странице), сцена первого экрана главной, появление блоков, слова-«огоньки».
+   Без библиотек. Подключается на всех страницах. */
 (function () {
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,6 +31,35 @@
     window.addEventListener('resize', onScroll);
     if (desk.addEventListener) desk.addEventListener('change', onScroll);
     update();
+  }
+
+  /* ---------- меню: одна разметка на все страницы ---------- */
+  var page = document.body.getAttribute('data-page') || '';
+  var isHome = page === 'home';
+  if (!document.querySelector('.hx-menu-btn')) {
+    var items = [
+      ['portfolio.html', 'Работы', 'portfolio'],
+      ['pricing.html', 'Цены', 'pricing'],
+      [isHome ? '#process' : 'index.html#process', 'Процесс', ''],
+      ['contacts.html', 'Контакты', 'contacts']
+    ];
+    if (!isHome) items.unshift(['index.html', 'Главная', 'home']);
+    var lis = items.map(function (it, i) {
+      var cur = it[2] && it[2] === page ? ' aria-current="page"' : '';
+      return '<li style="--i:' + i + '"><a href="' + it[0] + '"' + cur + '><em>0' + (i + 1) + '</em>' + it[1] + '</a></li>';
+    }).join('');
+    var wrap = document.createElement('div');
+    wrap.innerHTML =
+      '<button type="button" class="hx-menu-btn" aria-expanded="false" aria-controls="hx-nav" aria-label="Открыть меню"><span class="hx-menu-label">Меню</span><span class="hx-burger" aria-hidden="true"><i></i><i></i></span></button>' +
+      '<div class="hx-veil" aria-hidden="true"></div>' +
+      '<nav class="hx-nav" id="hx-nav" aria-label="Меню сайта" aria-hidden="true">' +
+        '<p class="hx-nav-label">Навигация</p><ul>' + lis + '</ul>' +
+        '<div class="hx-nav-foot"><a href="https://t.me/avanzato" target="_blank" rel="noopener">Telegram ↗</a><a href="https://avanzato.ru" target="_blank" rel="noopener">Фотопортфолио ↗</a></div>' +
+      '</nav>';
+    // сразу после ссылки «Перейти к содержимому», чтобы порядок табуляции совпадал с экраном
+    var skip = document.querySelector('.skip-link');
+    var ref = skip ? skip.nextSibling : document.body.firstChild;
+    while (wrap.firstChild) document.body.insertBefore(wrap.firstChild, ref);
   }
 
   /* ---------- меню ---------- */

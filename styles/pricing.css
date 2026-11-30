@@ -115,7 +115,7 @@ fieldset.pc-step legend + * { clear: both; }
 .pc-tile:hover { border-color: rgba(10,10,10,.35); }
 .pc-tile:has(input:checked) { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .pc-tile:has(input:checked) .pc-tile-h { color: rgba(255,255,255,.6); }
-.pc-tile:has(input:checked) .pc-tile-p { color: #ff8a52; }
+.pc-tile:has(input:checked) .pc-tile-p { color: #e8d6b0; }
 .pc-tile:has(input:checked)::after { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 3px var(--ink); }
 .pc-tile:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pc-step-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
@@ -175,7 +175,7 @@ fieldset.pc-step legend + * { clear: both; }
   transition: background .5s .3s, border-color .5s .3s, transform .5s .3s;
 }
 .tl-step.in .tl-dot { background: var(--accent); border-color: var(--accent); }
-.tl-step:last-child .tl-dot { box-shadow: 0 0 0 6px rgba(255,77,0,.15); }
+.tl-step:last-child .tl-dot { box-shadow: 0 0 0 6px rgba(232, 214, 176,.15); }
 .tl-n { display: block; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .tl-step h3 { font: 700 clamp(20px, 1.8vw, 24px)/1.1 var(--font-display); letter-spacing: -.03em; margin: 8px 0 6px; }
 .tl-time { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--accent-text); margin-bottom: 10px; }

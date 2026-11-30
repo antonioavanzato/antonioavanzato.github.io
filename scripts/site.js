@@ -215,26 +215,12 @@
   }
 
   /* ---------- reveal ---------- */
-  // короткий акцентный импульс правой полоски с точками — как будто
-  // она «выпускает» блок, который влетает на место
-  var _railTimer = null;
-  function pulseRail() {
-    if (reduceMotion) return;
-    var rail = document.querySelector('.dot-rail');
-    if (!rail) return;
-    rail.classList.remove('emit');
-    // reflow, чтобы анимация перезапускалась при частых появлениях
-    void rail.offsetWidth;
-    rail.classList.add('emit');
-    clearTimeout(_railTimer);
-    _railTimer = setTimeout(function () { rail.classList.remove('emit'); }, 620);
-  }
 
   function setupReveal() {
     var els = [].slice.call(document.querySelectorAll('.reveal'));
     if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); pulseRail(); io.unobserve(en.target); } });
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in');  io.unobserve(en.target); } });
     }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
     var vh = window.innerHeight || document.documentElement.clientHeight;
     var firstScreen = [];
@@ -645,31 +631,6 @@
     document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = y; });
   }
 
-  /* ---------- пасхалка: видна, только если потянуть страницу вниз (overscroll в iOS) ---------- */
-  function setupEgg() {
-    if (document.querySelector('.egg')) return;
-    var lines = [
-      'Ты нашёл тайник фотографа',
-      'Кадр сделан',
-      'Тут только хороший вкус',
-      'Тяни сильнее — вдруг там скидка',
-      'Снято в Казани · AVANZATO',
-      'Фокус пойман, отпускай'
-    ];
-    var egg = document.createElement('div');
-    egg.className = 'egg'; egg.setAttribute('aria-hidden', 'true');
-    egg.innerHTML = '<span class="egg-vf"><i></i><i></i><i></i><i></i><b class="egg-rec"></b></span>' +
-      '<span class="egg-t"><b>Щёлк!</b><span></span></span>';
-    egg.querySelector('.egg-t span').textContent = lines[(Math.random() * lines.length) | 0];
-    document.body.appendChild(egg);
-    var shot = false;
-    window.addEventListener('scroll', function () {
-      var y = window.pageYOffset;
-      if (y < -40 && !shot) { shot = true; egg.classList.add('shot'); setTimeout(function () { egg.classList.remove('shot'); }, 700); }
-      if (y >= 0) shot = false;
-    }, { passive: true });
-  }
-
   function init() {
     // встречная шторка (класс ставится инлайн-скриптом в <head>):
     // ждём первую отрисовку и мягко её растворяем
@@ -686,7 +647,7 @@
     renderPortfolio();
     parallaxEls = [].slice.call(document.querySelectorAll('[data-parallax]'));
     setupReveal(); setupWordReveal(); setupCounters(); setupAccordion(); setupForm();
-    setupMagnetic(); setupPageTransition(); setupEgg();
+    setupMagnetic(); setupPageTransition();
     onScrollProgress(); applyParallax();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', function () {
@@ -722,107 +683,6 @@
     nav.insertBefore(brand, nav.firstChild);
   })();
 
-  /* правая «лента» из точек — мини-карта, едет при скролле */
-  (function () {
-    if (document.querySelector('.dot-rail')) return;
-    var isMobile = window.matchMedia && window.matchMedia('(max-width:820px)').matches;
-    var COLS = isMobile ? 3 : 5;
-    var COLORS = [
-      '#d8d3c6', '#c4bdac', '#b0a890', '#9a9176', '#807862', '#cfcabd',
-      '#e3ded2', '#a8a294', '#736d5c', '#5a5446', '#bdb6a4', '#cac3b2',
-      '#3b3a34', '#1f1e1a', '#8c8472', '#d2ccbe', '#9d9683', '#b8b1a0'
-    ];
-    var ACCENTS = ['#ff4d00', '#e0b341', '#5b7a8c', '#7d6f9c', '#9c5a4a', '#5f7a5a'];
-
-    var rail = document.createElement('div');
-    rail.className = 'dot-rail';
-    rail.setAttribute('aria-hidden', 'true');
-    var track = document.createElement('div');
-    track.className = 'dot-rail-track';
-    var ROWS = 120, frag = document.createDocumentFragment();
-    for (var i = 0; i < ROWS * COLS; i++) {
-      var d = document.createElement('span');
-      d.className = 'dot-rail-dot';
-      var c = Math.random() < 0.15
-        ? ACCENTS[(Math.random() * ACCENTS.length) | 0]
-        : COLORS[(Math.random() * COLORS.length) | 0];
-      d.style.background = c;
-      if (Math.random() < 0.18) d.style.opacity = '0.45';
-      frag.appendChild(d);
-    }
-    track.appendChild(frag);
-    rail.appendChild(track);
-    var cursor = document.createElement('div');
-    cursor.className = 'dot-rail-cursor';
-    rail.appendChild(cursor);
-    var glass = document.createElement('div');
-    glass.className = 'dot-rail-glass';
-    rail.appendChild(glass);
-    document.body.appendChild(rail);
-
-    // Размеры кэшируем: чтение scrollHeight/offsetHeight в каждом кадре
-    // заставляет браузер пересчитывать layout — на телефоне это и давало рывки.
-    var maxScroll = 0, trackRange = 0, cursorRange = 0;
-    function measure() {
-      var h = document.documentElement;
-      maxScroll = h.scrollHeight - h.clientHeight;
-      trackRange = Math.max(0, track.scrollHeight - rail.clientHeight);
-      cursorRange = Math.max(0, rail.clientHeight - cursor.offsetHeight);
-    }
-
-    var shown = 0, raf = 0, idleFrames = 0;
-    // Событий scroll на iOS во время инерции приходит мало и неравномерно, поэтому
-    // позицию не ждём от события, а сами читаем pageYOffset каждый кадр —
-    // это дешёвое чтение без пересчёта layout — и плавно подтягиваем ленту.
-    var smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-    function progress() {
-      if (maxScroll <= 0) return 0;
-      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-      return Math.min(1, Math.max(0, y / maxScroll));
-    }
-
-    function apply() {
-      track.style.transform = 'translate3d(0,' + (-shown * trackRange).toFixed(2) + 'px,0)';
-      cursor.style.transform = 'translate3d(0,' + (shown * cursorRange).toFixed(2) + 'px,0)';
-    }
-
-    function frame() {
-      var target = progress();
-      var diff = target - shown;
-      if (!smooth || Math.abs(diff) < 0.0002) {
-        shown = target;
-        // не гасим цикл сразу: после остановки пальца ещё идёт инерция
-        if (++idleFrames > 40) { raf = 0; apply(); return; }
-      } else {
-        shown += diff * 0.22;
-        idleFrames = 0;
-      }
-      apply();
-      raf = requestAnimationFrame(frame);
-    }
-
-    function onScroll() {
-      idleFrames = 0;
-      if (!raf) raf = requestAnimationFrame(frame);
-    }
-    function onResize() { measure(); onScroll(); }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('touchstart', onScroll, { passive: true });
-    window.addEventListener('touchmove', onScroll, { passive: true });
-    window.addEventListener('resize', onResize, { passive: true });
-    window.addEventListener('orientationchange', onResize, { passive: true });
-    // высота документа меняется по мере загрузки картинок и появления секций
-    if (window.ResizeObserver) {
-      var ro = new ResizeObserver(function () { measure(); onScroll(); });
-      ro.observe(document.body);
-    }
-    window.addEventListener('load', onResize);
-    measure();
-    shown = progress();
-    apply();
-  })();
 })();
 
 /* ---------- Cookie notice ---------- */

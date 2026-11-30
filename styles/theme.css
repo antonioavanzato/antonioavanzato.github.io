@@ -18,15 +18,15 @@ body {
   --hairline:   rgba(10, 10, 10, 0.12);
   --hairline-2: rgba(10, 10, 10, 0.06);
   --tint:       rgba(10, 10, 10, 0.04);
-  --accent:     #ff4d00;
-  --accent-2:   #ff6a2b;
-  /* Фирменный #ff4d00 на белом даёт 3.33:1 — этого хватает крупному тексту
+  --accent:     #e8d6b0;
+  --accent-2:   #f0e2c4;
+  /* Фирменный #e8d6b0 на белом даёт 3.33:1 — этого хватает крупному тексту
      (норма 3:1), но не мелкому (норма 4.5:1). Затемнённый вариант — 5.3:1
      на белом и 4.9:1 на бежевой подложке --surface, то есть проходит на обеих.
      Используется только там, где акцентом набран текст мельче 24px. */
-  --accent-text: #c73600;
+  --accent-text: #e8d6b0;
   --accent-ink: #0a0a0a;
-  --seal:       #ff4d00;
+  --seal:       #e8d6b0;
 
   --radius:    2px;
   --radius-lg: 6px;
@@ -291,112 +291,6 @@ body .footer nav a:hover { color: var(--accent); }
    ============================================================ */
 body .scrollbar { background: var(--accent); }
 
-/* ============================================================
-   Правая «лента» из точек (как на httpster) — мини-карта сайтов,
-   едет при скролле, сверху и снизу матовое стекло (blur).
-   ============================================================ */
-.dot-rail {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 68px;
-  height: 100vh;
-  height: 100svh;
-  z-index: 40;
-  overflow: hidden;
-  pointer-events: none;
-  border-left: 1px solid var(--hairline-2);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5));
-  /* плавное затухание точек у верхнего и нижнего края */
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 11%, #000 89%, transparent 100%);
-          mask-image: linear-gradient(180deg, transparent 0, #000 11%, #000 89%, transparent 100%);
-}
-.dot-rail-track {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px 9px;
-  padding: 14px 13px;
-  will-change: transform;
-}
-.dot-rail-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  justify-self: center;
-}
-/* оранжевый курсор-индикатор: едет по ленте вслед за скроллом */
-.dot-rail-cursor {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 6px;
-  background: var(--accent);
-  box-shadow: 0 0 14px 2px rgba(255, 77, 0, 0.55);
-  pointer-events: none;
-  will-change: transform;
-  z-index: 2;
-}
-.dot-rail-cursor::before {
-  /* мягкая подсветка точек вокруг курсора */
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -22px;
-  bottom: -22px;
-  background: linear-gradient(180deg, transparent, rgba(255, 77, 0, 0.12), transparent);
-}
-
-/* матовое стекло поверх верхней части ленты */
-.dot-rail-glass {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 96px;
-  pointer-events: none;
-  -webkit-backdrop-filter: blur(9px) saturate(1.1);
-          backdrop-filter: blur(9px) saturate(1.1);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
-  -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 100%);
-          mask-image: linear-gradient(180deg, #000 40%, transparent 100%);
-}
-
-/* на средних экранах освобождаем место справа, чтобы контент не уходил под ленту */
-@media (min-width: 821px) and (max-width: 1320px) {
-  body .wrap { padding-right: calc(var(--gutter) + 60px); }
-}
-/* мобильная версия: тонкая лента у края, 3 колонки, тоже с курсором */
-@media (max-width: 820px) {
-  .dot-rail { width: 34px; contain: layout paint; }
-  .dot-rail-track { grid-template-columns: repeat(3, 1fr); gap: 7px 7px; padding: 12px 8px; transform: translateZ(0); }
-  .dot-rail-dot { width: 6px; height: 6px; }
-  /* backdrop-filter на fixed-слое заставляет мобильный Safari перерисовывать
-     всю ленту в каждом кадре — при быстром скролле она из-за этого «залипает».
-     На телефоне заменяем блюр обычной заливкой: визуально почти то же самое. */
-  .dot-rail-glass {
-    height: 70px;
-    -webkit-backdrop-filter: none;
-            backdrop-filter: none;
-    background: linear-gradient(180deg, var(--bg, #fff), rgba(255, 255, 255, 0));
-  }
-  body .wrap { padding-right: calc(var(--gutter) + 30px); }
-}
-/* короткий импульс полоски, когда из неё «вылетает» блок */
-.dot-rail.emit .dot-rail-cursor {
-  animation: railEmit .6s var(--ease-soft, cubic-bezier(.22,1,.36,1));
-}
-@keyframes railEmit {
-  0%   { box-shadow: 0 0 14px 2px rgba(255, 77, 0, 0.55); }
-  30%  { box-shadow: 0 0 26px 6px rgba(255, 77, 0, 0.85); }
-  100% { box-shadow: 0 0 14px 2px rgba(255, 77, 0, 0.55); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dot-rail-track { transition: none; }
-  .dot-rail.emit .dot-rail-cursor { animation: none; }
-}
 
 /* ============================================================
    Шоурил — авторский портрет целиком (3:4) + подпись рядом:
@@ -705,7 +599,7 @@ body[data-page="contacts"] .field select:focus,
 body[data-page="contacts"] .field textarea:focus {
   border-color: var(--accent);
   background-color: #fff;
-  box-shadow: 0 0 0 4px rgba(255, 77, 0, .12);
+  box-shadow: 0 0 0 4px rgba(232, 214, 176, .12);
 }
 body[data-page="contacts"] .field input.invalid,
 body[data-page="contacts"] .field select.invalid,
@@ -758,12 +652,12 @@ body[data-page="contacts"] .c-submit[disabled] {
   background: #f0efeb;
   color: rgba(10, 10, 10, .55);
 }
-body[data-page="contacts"] .c-ok { border: 0; border-radius: 16px; background: rgba(255, 77, 0, .08); color: var(--ink); }
+body[data-page="contacts"] .c-ok { border: 0; border-radius: 16px; background: rgba(232, 214, 176, .08); color: var(--ink); }
 body[data-page="contacts"] .c-fine { margin-top: 16px; font-size: 12.5px; text-align: center; }
 @media (max-width: 520px) {
   body[data-page="contacts"] .c-form { border-radius: 24px; }
 }
-body[data-page="contacts"] .field-err { margin: 6px 4px 0; font-size: 12.5px; line-height: 1.35; color: #c73600; }
+body[data-page="contacts"] .field-err { margin: 6px 4px 0; font-size: 12.5px; line-height: 1.35; color: #e8d6b0; }
 body[data-page="contacts"] .field-err[hidden] { display: none; }
 body[data-page="contacts"] .c-method { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 12px; padding: 4px; border-radius: 999px; background: #f5f4f1; }
 body[data-page="contacts"] .c-method-btn { min-height: 44px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font: inherit; font-size: 14.5px; font-weight: 500; cursor: pointer; transition: background-color .2s var(--ease-soft), color .2s var(--ease-soft); }
@@ -771,29 +665,3 @@ body[data-page="contacts"] .c-method-btn:hover { color: var(--ink); }
 body[data-page="contacts"] .c-method-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
 body[data-page="contacts"] .c-method-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ---------- Пасхалка над экраном: видна при оттягивании страницы вниз (iOS) ----------
-   Safari открывает над страницей полосу ~50–70px, поэтому пасхалка компактная
-   и прижата к верхнему краю экрана — туда, где раньше проглядывала skip-link. */
-.egg {
-  position: fixed; left: 50%; bottom: 100%; z-index: 1;
-  transform: translateX(-50%); max-width: calc(100vw - 24px);
-  display: flex; align-items: center; gap: 10px;
-  padding: 9px 14px 9px 12px; margin-bottom: 4px;
-  border-radius: 999px; background: var(--ink); color: #fff;
-  white-space: nowrap; pointer-events: none; user-select: none;
-}
-.egg-vf { position: relative; width: 22px; height: 16px; flex: 0 0 auto; }
-.egg-vf i { position: absolute; width: 6px; height: 6px; border: 0 solid #fff; }
-.egg-vf i:nth-child(1) { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
-.egg-vf i:nth-child(2) { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
-.egg-vf i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
-.egg-vf i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
-.egg-rec { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--accent); }
-.egg-t { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.egg-t b { font: 700 14px/1 var(--font-display); letter-spacing: -.01em; color: #fff; }
-.egg-t span { font-size: 12.5px; color: rgba(255,255,255,.7); overflow: hidden; text-overflow: ellipsis; }
-.egg.shot .egg-vf { animation: egg-snap .6s ease-out; }
-.egg.shot .egg-rec { animation: egg-flash .6s ease-out; }
-@keyframes egg-snap { 0% { transform: scale(1.3); } 40% { transform: scale(.9); } 100% { transform: scale(1); } }
-@keyframes egg-flash { 0% { box-shadow: 0 0 0 0 rgba(255,77,0,.7); } 100% { box-shadow: 0 0 0 14px rgba(255,77,0,0); } }
-@media (prefers-reduced-motion: reduce) { .egg.shot .egg-vf, .egg.shot .egg-rec { animation: none; } }

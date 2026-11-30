@@ -218,12 +218,12 @@ html:not(.js) .sheet-mark, .sheet-f.in .sheet-mark { stroke-dashoffset: 0; }
 }
 .cx-dots::after {
   content: ""; position: absolute; inset: 0;
-  background: radial-gradient(circle, rgba(255,77,0,.85) 1.6px, transparent 2.1px) 0 0 / 18px 18px;
+  background: radial-gradient(circle, rgba(232, 214, 176,.85) 1.6px, transparent 2.1px) 0 0 / 18px 18px;
   -webkit-mask: radial-gradient(circle at var(--cx-x, 85%) var(--cx-y, 50%), #000 0, transparent 140px); mask: radial-gradient(circle at var(--cx-x, 85%) var(--cx-y, 50%), #000 0, transparent 140px);
   opacity: 0; transition: opacity .4s;
 }
 .cx:hover .cx-dots::after { opacity: 1; }
-.cx .eyebrow { color: #ff8a52 !important; margin: 0 0 22px; }
+.cx .eyebrow { color: #e8d6b0 !important; margin: 0 0 22px; }
 .cx-title {
   margin: 0; font: 700 clamp(40px, 6.4vw, 104px)/.95 var(--font-display); letter-spacing: -.05em; color: #fff; max-width: 13ch;
 }
@@ -245,7 +245,7 @@ html:not(.js) .sheet-mark, .sheet-f.in .sheet-mark { stroke-dashoffset: 0; }
 .cx-ring text { font: 600 13.5px var(--font-sans); letter-spacing: .2em; fill: rgba(244,241,234,.75); }
 .cx-core {
   display: grid; place-items: center; width: 56%; aspect-ratio: 1; border-radius: 50%;
-  background: var(--accent); color: #fff; box-shadow: 0 20px 50px -18px rgba(255,77,0,.7);
+  background: var(--accent); color: #fff; box-shadow: 0 20px 50px -18px rgba(232, 214, 176,.7);
   transition: transform .6s cubic-bezier(.2,.7,.2,1), background .3s, color .3s;
 }
 .cx-core svg { transition: transform .5s cubic-bezier(.2,.7,.2,1); }

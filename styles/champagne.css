@@ -1,5 +1,6 @@
-/* Первый экран главной: тёмная сцена, кадр автора, шампань.
-   Подключается только на index.html. Остальные страницы не затрагивает. */
+/* Тема «шампань» для всего сайта: тёмная палитра, меню на матовом стекле,
+   кнопки, появление блоков. Подключается на всех страницах последней,
+   после main.css / theme.css / стилей страницы. Классы hx-* — первый экран главной. */
 :root {
   --hx-bg: #0b0b0c;
   --hx-ink: #fff;
@@ -11,12 +12,12 @@
   --hx-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", Onest, Roboto, sans-serif;
 }
 
-/* На главной общая шапка заменена кнопкой «Меню» и стеклянной панелью */
-body[data-page="home"] .navwrap,
-body[data-page="home"] .mobnav,
-body[data-page="home"] .dot-rail { display: none !important; }
+/* Общая шапка из site.js заменена кнопкой «Меню» и стеклянной панелью (champagne.js) */
+body .navwrap,
+body .mobnav,
+body .dot-rail { display: none !important; }
 /* overflow-x: hidden у body ломает position: sticky у сцены; clip режет так же, но не создаёт контейнер прокрутки */
-body[data-page="home"] { overflow-x: clip; }
+body { overflow-x: clip; }
 
 /* ---------- сцена ---------- */
 .hx { position: relative; height: 200vh; background: var(--hx-bg); color: var(--hx-ink); font-family: var(--hx-font); -webkit-font-smoothing: antialiased; --p: 0; }
@@ -153,7 +154,7 @@ body.hx-open .hx-nav li { opacity: 1; transform: none; transition-delay: calc(.3
 /* ---------- cookie-уведомление: тёмное матовое стекло (только главная) ----------
    Остаётся полосой у нижнего края, как в theme.css, чтобы не перекрывать контент,
    но парит с отступом и выглядит как панель меню. */
-body[data-page="home"] .cookie-note {
+body .cookie-note {
   left: 50%; right: auto; bottom: 20px; width: min(980px, calc(100vw - 40px)); box-sizing: border-box;
   padding: 16px 16px 16px 28px; border-radius: 22px; border: 1px solid rgba(255,255,255,.1);
   font-family: var(--hx-font); color: #fff;
@@ -162,28 +163,28 @@ body[data-page="home"] .cookie-note {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 30px 70px -20px rgba(0,0,0,.65);
   transform: translate(-50%, calc(100% + 40px));
 }
-body[data-page="home"] .cookie-note.is-in { transform: translate(-50%, 0); }
-body[data-page="home"] .cookie-note::before { display: none; }
-body[data-page="home"] .cookie-note .cookie-title { font-family: var(--hx-font); color: #fff; font-weight: 600; letter-spacing: -.01em; }
-body[data-page="home"] .cookie-note .cookie-title em { font-style: normal; color: var(--hx-acc); font-weight: 600; }
-body[data-page="home"] .cookie-note p { color: rgba(255,255,255,.62); font-weight: 400; }
-body[data-page="home"] .cookie-note .cookie-link { color: #fff; border-bottom-color: var(--hx-acc); }
-body[data-page="home"] .cookie-note .cookie-link:hover { color: var(--hx-acc); border-color: #fff; }
-body[data-page="home"] .cookie-note .btn { height: 44px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--hx-acc); color: #0b0b0c; font: 500 14px var(--hx-font); box-shadow: none; transition: box-shadow .4s, transform .4s var(--hx-out); }
-body[data-page="home"] .cookie-note .btn::before, body[data-page="home"] .cookie-note .btn::after { display: none; }
-body[data-page="home"] .cookie-note .btn:hover { box-shadow: 0 0 0 1px var(--hx-acc), 0 12px 36px -10px var(--hx-glow); transform: translateY(-1px); }
-body[data-page="home"] .cookie-note .cookie-more { color: rgba(255,255,255,.6); border-bottom-color: rgba(255,255,255,.2); font-family: var(--hx-font); min-height: 44px; }
-body[data-page="home"] .cookie-note .cookie-more:hover { color: #fff; border-color: #fff; }
-body[data-page="home"] .cookie-note :focus-visible { outline: 2px solid var(--hx-acc); outline-offset: 3px; }
+body .cookie-note.is-in { transform: translate(-50%, 0); }
+body .cookie-note::before { display: none; }
+body .cookie-note .cookie-title { font-family: var(--hx-font); color: #fff; font-weight: 600; letter-spacing: -.01em; }
+body .cookie-note .cookie-title em { font-style: normal; color: var(--hx-acc); font-weight: 600; }
+body .cookie-note p { color: rgba(255,255,255,.62); font-weight: 400; }
+body .cookie-note .cookie-link { color: #fff; border-bottom-color: var(--hx-acc); }
+body .cookie-note .cookie-link:hover { color: var(--hx-acc); border-color: #fff; }
+body .cookie-note .btn { height: 44px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--hx-acc); color: #0b0b0c; font: 500 14px var(--hx-font); box-shadow: none; transition: box-shadow .4s, transform .4s var(--hx-out); }
+body .cookie-note .btn::before, body .cookie-note .btn::after { display: none; }
+body .cookie-note .btn:hover { box-shadow: 0 0 0 1px var(--hx-acc), 0 12px 36px -10px var(--hx-glow); transform: translateY(-1px); }
+body .cookie-note .cookie-more { color: rgba(255,255,255,.6); border-bottom-color: rgba(255,255,255,.2); font-family: var(--hx-font); min-height: 44px; }
+body .cookie-note .cookie-more:hover { color: #fff; border-color: #fff; }
+body .cookie-note :focus-visible { outline: 2px solid var(--hx-acc); outline-offset: 3px; }
 @media (max-width: 700px) {
-  body[data-page="home"] .cookie-note { bottom: 12px; width: calc(100vw - 24px); padding: 20px 20px calc(16px + env(safe-area-inset-bottom, 0px)); }
+  body .cookie-note { bottom: 12px; width: calc(100vw - 24px); padding: 20px 20px calc(16px + env(safe-area-inset-bottom, 0px)); }
 }
-@media (prefers-reduced-motion: reduce) { body[data-page="home"] .cookie-note { transition: none; } }
+@media (prefers-reduced-motion: reduce) { body .cookie-note { transition: none; } }
 
-/* ---------- вся главная в тёмной палитре шампань ----------
-   main.css и theme.css построены на переменных: на главной подменяем их,
-   и блоки ниже первого экрана перекрашиваются без правки общих файлов. */
-body[data-page="home"] {
+/* ---------- весь сайт в тёмной палитре шампань ----------
+   main.css и theme.css построены на переменных: подменяем их здесь,
+   и блоки страниц перекрашиваются без правки общих файлов. */
+body {
   --bg: #0b0b0c; --bg-2: #121213; --surface: #151516;
   --ink: #f2f0ec; --ink-2: rgba(255,255,255,.66); --ink-3: rgba(255,255,255,.42);
   --hairline: rgba(255,255,255,.12); --hairline-2: rgba(255,255,255,.06); --tint: rgba(255,255,255,.04);
@@ -192,13 +193,13 @@ body[data-page="home"] {
   --font-display: var(--hx-font); --font-sans: var(--hx-font);
   background: var(--bg); color: var(--ink); color-scheme: dark;
 }
-body[data-page="home"] ::selection { background: rgba(232,214,176,.35); color: #fff; }
+body ::selection { background: rgba(232,214,176,.35); color: #fff; }
 /* финальный призыв: был тёмной плашкой на светлом, на тёмной главной — стеклянная панель */
-body[data-page="home"] .cx { background: linear-gradient(160deg, rgba(40,38,36,.62), rgba(14,13,12,.74)); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 40px 80px -30px rgba(0,0,0,.7); }
-body[data-page="home"] .cx-dots::after { background-image: radial-gradient(circle, rgba(232,214,176,.85) 1.6px, transparent 2.1px); }
-body[data-page="home"] .cx .eyebrow { color: var(--hx-acc) !important; }
-body[data-page="home"] .cx-core { color: #0b0b0c; box-shadow: 0 20px 50px -18px var(--hx-glow); }
-body[data-page="home"] .cx-go:hover .cx-core { background: #fff; color: #0b0b0c; }
+body .cx { background: linear-gradient(160deg, rgba(40,38,36,.62), rgba(14,13,12,.74)); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 40px 80px -30px rgba(0,0,0,.7); }
+body .cx-dots::after { background-image: radial-gradient(circle, rgba(232,214,176,.85) 1.6px, transparent 2.1px); }
+body .cx .eyebrow { color: var(--hx-acc) !important; }
+body .cx-core { color: #0b0b0c; box-shadow: 0 20px 50px -18px var(--hx-glow); }
+body .cx-go:hover .cx-core { background: #fff; color: #0b0b0c; }
 
 /* ============================================================
    Блоки ниже первого экрана (hz-*): та же система, что у hero
@@ -277,14 +278,14 @@ html:not(.js) [data-hz] { opacity: 1; transform: none; filter: none; }
 .hz-facts dt { font-weight: 600; font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -.03em; color: var(--hx-acc); }
 .hz-facts dd { margin: 6px 0 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); }
 
-body[data-page="home"] .hz + .block { padding-top: 0; }
-body[data-page="home"] .block .wrap { max-width: 1440px; padding: 0 56px; }
-body[data-page="home"] .footer { border-top-color: rgba(255,255,255,.1); color: rgba(255,255,255,.45); }
-body[data-page="home"] .footer a { color: rgba(255,255,255,.6); }
-body[data-page="home"] .footer a:hover { color: var(--hx-acc); }
+body .hz + .block { padding-top: 0; }
+body .block .wrap { max-width: 1440px; padding: 0 56px; }
+body .footer { border-top-color: rgba(255,255,255,.1); color: rgba(255,255,255,.45); }
+body .footer a { color: rgba(255,255,255,.6); }
+body .footer a:hover { color: var(--hx-acc); }
 
 @media (max-width: 1023px) {
-  .hz-wrap, body[data-page="home"] .block .wrap { padding: 0 20px; }
+  .hz-wrap, body .block .wrap { padding: 0 20px; }
   .hz-about .hz-lede { margin-left: 0; }
   .hz-process-grid, .hz-seo-grid { grid-template-columns: 1fr; }
   .hz-services a { grid-template-columns: 1fr 44px; gap: 10px 16px; padding: 28px 0; }
@@ -325,7 +326,7 @@ body[data-page="home"] .footer a:hover { color: var(--hx-acc); }
 /* подвал лежит прямо в финальном экране, поверх кадра — без отдельной полосы */
 .hz-final .hz-foot { position: absolute; left: 0; right: 0; bottom: 0; max-width: none; padding-top: 0; padding-bottom: 28px; }
 .hz-final .hz-foot .footer { max-width: 1328px; margin: 0 auto !important; }
-body[data-page="home"] .hz-foot .footer { margin: 0; padding: 0; border: 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+body .hz-foot .footer { margin: 0; padding: 0; border: 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; }
 @media (max-width: 1023px) {
   .hz-final { min-height: 0; padding-top: 96px; }
   .hz-l2 { text-align: left; }
@@ -431,3 +432,70 @@ body.hx-open .hx-burger i:first-child { top: 17.25px; transform: rotate(45deg); 
 body.hx-open .hx-burger i:last-child { top: 17.25px; transform: rotate(-45deg); transform-origin: center; }
 @media (max-width: 1023px) { .hx-menu-btn { top: 16px; right: 16px; } }
 @media (prefers-reduced-motion: reduce) { .hx-menu-btn, .hx-menu-label, .hx-burger, .hx-burger i { transition: none; } }
+.hx-nav li a[aria-current="page"] { color: var(--hx-acc); }
+
+/* ============================================================
+   Общие элементы старых страниц в новой теме
+   ============================================================ */
+body .btn { min-height: 48px; border-radius: 999px; font-family: var(--hx-font); font-weight: 500; letter-spacing: 0; transition: background .4s, color .4s, border-color .4s, box-shadow .5s, transform .5s var(--hx-out); }
+body .btn-primary { background: var(--hx-acc); color: #0b0b0c; border-color: var(--hx-acc); }
+body .btn-primary:hover { background: #f3e6c8; color: #0b0b0c; box-shadow: 0 0 0 1px var(--hx-acc), 0 18px 50px -14px var(--hx-glow); transform: translateY(-2px); }
+body .btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+body .btn-ghost:hover { border-color: var(--hx-acc); color: var(--hx-acc); background: rgba(232,214,176,.06); }
+body .btn:focus-visible { outline: 2px solid var(--hx-acc); outline-offset: 3px; }
+body a:focus-visible, body button:focus-visible, body input:focus-visible, body textarea:focus-visible, body select:focus-visible { outline-color: var(--hx-acc); }
+
+/* тёмные панели старого дизайна (были var(--ink) на светлом) → матовое стекло */
+body .case-facts, body .case-results, body .pc-sum, body .fm-dark,
+body[data-page="contacts"] .c-form, html body[data-page="contacts"] .c-form {
+  background: linear-gradient(160deg, rgba(40,38,36,.62), rgba(14,13,12,.74)); color: #f2f0ec;
+  border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 40px 80px -30px rgba(0,0,0,.7);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+}
+body .pc-mini { background: rgba(22,21,20,.82); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.12); color: #fff; }
+/* выбранное / активное состояние → шампань на тёмном */
+body .ls-chip.active, body .pl-chip.is-on,
+body[data-page="contacts"] .c-method-btn[aria-pressed="true"], html body[data-page="contacts"] .c-method-btn[aria-pressed="true"], body .tier-badge {
+  background: var(--hx-acc); color: #0b0b0c; border-color: var(--hx-acc); box-shadow: none;
+}
+/* выбранная плитка калькулятора: стекло с кантом шампани, а не сплошная заливка */
+body .pc-tile:has(input:checked) { background: rgba(232,214,176,.08); color: #fff; border-color: var(--hx-acc); box-shadow: inset 0 0 0 1px var(--hx-acc), 0 18px 40px -24px var(--hx-glow); }
+body .pc-tile:has(input:checked)::after { background: var(--hx-acc); border-color: var(--hx-acc); box-shadow: inset 0 0 0 3px #0b0b0c; }
+/* кружки, номера, иконки */
+body .rv-av, body .ls-step i, body .pc-step i, body .case-live svg { background: var(--hx-acc); color: #0b0b0c; }
+body .case-route a::before, body .tl-dot { background: #0b0b0c; border-color: rgba(232,214,176,.7); }
+body .case-route li:first-child a::before { background: var(--hx-acc); }
+body .pc-stepper button:hover:not(:disabled) { background: var(--hx-acc); color: #0b0b0c; }
+body .pc-go.btn:hover { background: #f3e6c8 !important; color: #0b0b0c !important; border-color: #f3e6c8 !important; }
+body[data-page="pricing"] .price b { background-image: linear-gradient(100deg, #f2f0ec 30%, var(--hx-acc) 50%, #f2f0ec 70%); }
+/* контакты */
+body .ct-btn-tg { background: var(--hx-acc); color: #0b0b0c; border-color: var(--hx-acc); }
+body .ct-btn-tg .ct-btn-ic { background: #0b0b0c; color: var(--hx-acc); }
+body .ct-btn-tg .ct-btn-t i, body .ct-btn-tg .ct-btn-arr { color: rgba(11,11,12,.6); }
+body .ct-btn-tg:hover .ct-btn-arr { color: #0b0b0c; }
+body .ct-btn-tg::before { background-image: radial-gradient(circle, rgba(11,11,12,.16) 1.4px, transparent 1.9px); }
+body .ct-btn:not(.ct-btn-tg):hover .ct-btn-ic { background: var(--hx-acc); color: #0b0b0c; }
+body .ct-btn:hover { border-color: rgba(232,214,176,.4); }
+html body[data-page="contacts"] .c-form .field input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px #151413 inset; }
+html body[data-page="contacts"] .c-form .field input:focus + label, html body[data-page="contacts"] .c-form .field textarea:focus + label,
+html body[data-page="contacts"] .c-form .field select:focus + label, html body[data-page="contacts"] .c-consent-txt a { color: var(--hx-acc); }
+html body[data-page="contacts"] .c-submit { background: var(--hx-acc); border-color: var(--hx-acc); color: #0b0b0c; }
+html body[data-page="contacts"] .c-submit:hover { background: #f3e6c8; border-color: #f3e6c8; color: #0b0b0c; }
+html body[data-page="contacts"] .c-submit .spin { border-color: rgba(11,11,12,.25); border-top-color: #0b0b0c; }
+html body[data-page="contacts"] .c-method-btn:hover { color: var(--hx-acc); }
+body[data-page="contacts"] .c-ok { background: rgba(232,214,176,.08); color: #f2f0ec; }
+body .skip-link { background: var(--hx-acc); color: #0b0b0c; }
+/* тонкий тёмный скроллбар вместо скрытого (правая лента из точек удалена) */
+html { scrollbar-width: thin; scrollbar-color: rgba(232,214,176,.35) #0b0b0c; }
+html::-webkit-scrollbar { width: 8px; }
+html::-webkit-scrollbar-track { background: #0b0b0c; }
+html::-webkit-scrollbar-thumb { background: rgba(232,214,176,.28); border-radius: 8px; border: 2px solid #0b0b0c; }
+html::-webkit-scrollbar-thumb:hover { background: rgba(232,214,176,.5); }
+
+body .pc-go.btn { background: var(--hx-acc) !important; color: #0b0b0c !important; border-color: var(--hx-acc) !important; }
+/* подписи секций старых страниц: вертикальные номера → строка, как на главной */
+body .section-label { gap: 14px; }
+body .section-label .num { writing-mode: horizontal-tb; text-orientation: mixed; padding: 0; font-family: var(--hx-font); font-style: normal; font-size: 12px; letter-spacing: .16em; color: rgba(255,255,255,.4); font-variant-numeric: tabular-nums; }
+body .section-label .num::before { display: none; }
+body .section-label .eyebrow { font-family: var(--hx-font); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--hx-acc); }
+body .section-label .line { flex: 0 0 64px; background: linear-gradient(90deg, var(--hx-acc), transparent); }

@@ -34,14 +34,9 @@
 * { box-sizing: border-box; }
 html {
   -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip;
-  /* скрываем штатный скроллбар — навигацию заменяет dot-rail справа;
-     прокрутка колёсиком, тачпадом, клавишами и тач-жестами сохраняется */
-  scrollbar-width: none;        /* Firefox */
-  -ms-overflow-style: none;     /* старый Edge / IE */
   /* убираем зум по двойному тапу на мобильных: meta viewport этого не гарантирует */
   touch-action: pan-x pan-y;
 }
-html::-webkit-scrollbar { width: 0; height: 0; display: none; } /* Chrome, Safari */
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -192,7 +187,7 @@ html.js [data-anim="words"]:not(.words-ready) { opacity: 0; animation: wordsSafe
   z-index: 1001; flex: 0 0 auto; -webkit-tap-highlight-color: transparent;
   transition: border-color .45s var(--ease), background .45s var(--ease), transform .5s var(--ease);
 }
-.burger:hover { border-color: rgba(255, 77, 0, 0.5); background: rgba(255, 77, 0, 0.05); }
+.burger:hover { border-color: rgba(232, 214, 176, 0.5); background: rgba(232, 214, 176, 0.05); }
 .burger:active { transform: scale(.92); }
 .burger span {
   position: absolute; left: 50%; top: 50%; width: 18px; height: 1.8px;
@@ -204,7 +199,7 @@ html.js [data-anim="words"]:not(.words-ready) { opacity: 0; animation: wordsSafe
 .burger span:nth-child(2) { --y: 0px; width: 18px; }
 .burger span:nth-child(3) { --y: 5px; width: 11px; }
 .burger:hover span:nth-child(3) { width: 18px; }
-body.nav-open .burger { border-color: rgba(255, 77, 0, 0.6); background: rgba(255, 77, 0, 0.07); }
+body.nav-open .burger { border-color: rgba(232, 214, 176, 0.6); background: rgba(232, 214, 176, 0.07); }
 body.nav-open .burger span:nth-child(1) { transform: translate(-50%, -50%) rotate(45deg); width: 19px; background: var(--accent-ink); }
 body.nav-open .burger span:nth-child(2) { opacity: 0; transform: translate(-50%, -50%) scaleX(.3); }
 body.nav-open .burger span:nth-child(3) { transform: translate(-50%, -50%) rotate(-45deg); width: 19px; background: var(--accent-ink); }
