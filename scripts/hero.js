@@ -71,3 +71,67 @@
     else if (!e.shiftKey && i === list.length - 1) { e.preventDefault(); list[0].focus(); }
   });
 })();
+
+/* ---------- блоки ниже первого экрана: появление, слова, линия процесса ---------- */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = [].slice.call(document.querySelectorAll('[data-hz]'));
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  // разбиваем заголовки на слова, сохраняя <em>; текст остаётся в DOM для SEO
+  var heads = [].slice.call(document.querySelectorAll('[data-words]'));
+  heads.forEach(function (h) {
+    [].slice.call(h.childNodes).forEach(function wrap(node) {
+      if (node.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.appendChild(s);
+        });
+        node.parentNode.replaceChild(frag, node);
+      } else if (node.nodeType === 1) {
+        [].slice.call(node.childNodes).forEach(wrap);
+      }
+    });
+  });
+  if (reduce) return;
+
+  var rail = document.querySelector('.hz-rail');
+  var steps = document.querySelector('.hz-steps');
+  var reel = document.querySelector('.hz-reel');
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var vh = window.innerHeight;
+    heads.forEach(function (h) {
+      var r = h.getBoundingClientRect();
+      // слова загораются, пока заголовок проходит от 85% до 35% высоты экрана
+      var t = Math.min(1, Math.max(0, (vh * .85 - r.top) / (vh * .5)));
+      var ws = h.querySelectorAll('.w'), n = Math.round(t * ws.length);
+      for (var i = 0; i < ws.length; i++) ws[i].classList.toggle('on', i < n);
+    });
+    if (rail && steps) {
+      var sr = steps.getBoundingClientRect();
+      var sp = Math.min(1, Math.max(0, (vh * .6 - sr.top) / sr.height));
+      rail.style.setProperty('--sp', sp.toFixed(3));
+    }
+    if (reel) {
+      var rr = reel.getBoundingClientRect();
+      var rp = Math.min(1, Math.max(0, (vh - rr.top) / (vh + rr.height)));
+      reel.style.setProperty('--rp', rp.toFixed(3));
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  frame();
+})();

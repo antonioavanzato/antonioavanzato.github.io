@@ -206,3 +206,95 @@ body[data-page="home"] .cx-dots::after { background-image: radial-gradient(circl
 body[data-page="home"] .cx .eyebrow { color: var(--hx-acc) !important; }
 body[data-page="home"] .cx-core { color: #0b0b0c; box-shadow: 0 20px 50px -18px var(--hx-glow); }
 body[data-page="home"] .cx-go:hover .cx-core { background: #fff; color: #0b0b0c; }
+
+/* ============================================================
+   Блоки ниже первого экрана (hz-*): та же система, что у hero
+   ============================================================ */
+.hz { position: relative; font-family: var(--hx-font); color: #fff; padding: clamp(96px, 14vw, 200px) 0; }
+.hz-wrap { max-width: 1440px; margin: 0 auto; padding: 0 56px; box-sizing: border-box; }
+.hz-label { display: flex; align-items: center; gap: 14px; margin: 0 0 40px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--hx-acc); }
+.hz-label span { font-variant-numeric: tabular-nums; color: rgba(255,255,255,.4); }
+.hz-label::after { content: ""; flex: 0 0 64px; height: 1px; background: linear-gradient(90deg, var(--hx-acc), transparent); }
+.hz-h { margin: 0; font-weight: 600; font-size: clamp(40px, 5.2vw, 76px); line-height: 1.02; letter-spacing: -.045em; }
+.hz-h em, .hz-manifest em, .hz-reel-line em { font-style: normal; color: var(--hx-acc); }
+.hz-lede { margin: 0; max-width: 520px; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.6; color: rgba(255,255,255,.66); }
+.hz-n { font-size: 12px; letter-spacing: .16em; color: var(--hx-acc); font-variant-numeric: tabular-nums; }
+
+/* появление при прокрутке */
+[data-hz] { opacity: 0; transform: translateY(44px); filter: blur(8px); transition: opacity 1s var(--hx-out), transform 1.2s var(--hx-out), filter 1s var(--hx-out); transition-delay: calc(var(--d, 0) * .12s); }
+[data-hz].is-in { opacity: 1; transform: none; filter: none; }
+html:not(.js) [data-hz] { opacity: 1; transform: none; filter: none; }
+
+/* манифест: слова загораются по мере прокрутки */
+.hz-manifest, .hz-reel-line { margin: 0; font-weight: 600; font-size: clamp(44px, 7vw, 112px); line-height: 1; letter-spacing: -.05em; max-width: 14ch; }
+[data-words] .w { opacity: .14; transition: opacity .5s ease; }
+[data-words] .w.on { opacity: 1; }
+.hz-about .hz-lede { margin: 56px 0 0 auto; }
+.hz-services { list-style: none; margin: clamp(80px, 10vw, 140px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,.12); }
+.hz-services li { position: relative; padding: 36px 40px 8px 0; }
+.hz-services li + li { padding-left: 40px; border-left: 1px solid rgba(255,255,255,.08); }
+.hz-services li::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--hx-acc); transform: scaleX(0); transform-origin: left; transition: transform 1s var(--hx-ease); }
+.hz-services li:hover::before { transform: scaleX(1); }
+.hz-services h3 { margin: 22px 0 14px; font-weight: 600; font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -.03em; }
+.hz-services p { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.6); }
+
+/* процесс: заголовок держится слева, шаги идут справа */
+.hz-process-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 120px); align-items: start; }
+.hz-process-head { position: sticky; top: 18vh; }
+.hz-rail { margin: 48px 0 40px; width: 2px; height: 160px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: hidden; }
+.hz-rail i { display: block; width: 100%; height: 100%; background: var(--hx-acc); box-shadow: 0 0 12px var(--hx-acc); transform: scaleY(var(--sp, 0)); transform-origin: top; }
+.hz-more { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-size: 16px; padding: 10px 0; border-bottom: 1px solid rgba(232,214,176,.4); transition: gap .4s var(--hx-out), color .3s; }
+.hz-more:hover { gap: 18px; color: var(--hx-acc); }
+.hz-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px; }
+.hz-step { position: relative; overflow: hidden; min-height: 300px; padding: 40px 44px; border-radius: 22px; display: flex; flex-direction: column; justify-content: flex-end;
+  background: linear-gradient(160deg, rgba(40,38,36,.5), rgba(14,13,12,.6)); border: 1px solid rgba(255,255,255,.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  transition: border-color .5s, transform .8s var(--hx-out); }
+.hz-step:hover { border-color: rgba(232,214,176,.35); }
+.hz-ghost-word { position: absolute; right: -10px; top: -14px; font-weight: 700; font-size: clamp(90px, 11vw, 170px); letter-spacing: -.06em; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(232,214,176,.22); transition: -webkit-text-stroke-color .6s, transform 1.2s var(--hx-out); pointer-events: none; }
+.hz-step:hover .hz-ghost-word { -webkit-text-stroke-color: rgba(232,214,176,.55); transform: translateX(-12px); }
+.hz-step h3 { margin: 16px 0 10px; font-weight: 600; font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -.03em; }
+.hz-step p { margin: 0; max-width: 440px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.62); }
+
+/* автор: портрет слева уходит в градиент (зеркально первому экрану) */
+.hz-reel { min-height: 100vh; display: flex; align-items: center; overflow: hidden; }
+.hz-reel-photo { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; margin: 0;
+  -webkit-mask-image: linear-gradient(270deg, transparent 0%, rgba(0,0,0,.4) 25%, #000 60%); mask-image: linear-gradient(270deg, transparent 0%, rgba(0,0,0,.4) 25%, #000 60%); }
+.hz-reel-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; transform: scale(calc(1.15 - var(--rp, 0) * .15)); }
+.hz-reel-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--hx-bg), transparent 20%, transparent 80%, var(--hx-bg)); }
+.hz-reel-copy { position: relative; width: 100%; padding-left: 52%; }
+.hz-reel-line { font-size: clamp(40px, 5.4vw, 88px); margin-bottom: 32px; }
+.hz-reel .hz-lede { margin-bottom: 40px; }
+
+/* SEO-блок: редакционная раскладка + факты */
+.hz-seo-grid { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(40px, 7vw, 140px); align-items: end; }
+.hz-seo-text p:not(.hz-lede) { margin: 28px 0 0; max-width: 560px; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,.55); }
+.hz-seo-text a { color: #fff; text-decoration: none; background: linear-gradient(var(--hx-acc), var(--hx-acc)) 0 100% / 100% 1px no-repeat; transition: background-size .4s var(--hx-out), color .3s; }
+.hz-seo-text a:hover { color: var(--hx-acc); background-size: 0 1px; }
+.hz-facts { margin: 56px 0 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 48px; border-top: 1px solid rgba(255,255,255,.12); padding-top: 28px; }
+.hz-facts dt { font-weight: 600; font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -.03em; color: var(--hx-acc); }
+.hz-facts dd { margin: 6px 0 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+
+body[data-page="home"] .hz + .block { padding-top: 0; }
+body[data-page="home"] .block .wrap { max-width: 1440px; padding: 0 56px; }
+body[data-page="home"] .footer { border-top-color: rgba(255,255,255,.1); color: rgba(255,255,255,.45); }
+body[data-page="home"] .footer a { color: rgba(255,255,255,.6); }
+body[data-page="home"] .footer a:hover { color: var(--hx-acc); }
+
+@media (max-width: 1023px) {
+  .hz-wrap, body[data-page="home"] .block .wrap { padding: 0 20px; }
+  .hz-about .hz-lede { margin-left: 0; }
+  .hz-services, .hz-process-grid, .hz-seo-grid { grid-template-columns: 1fr; }
+  .hz-services li, .hz-services li + li { padding: 28px 0; border-left: 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .hz-process-head { position: static; }
+  .hz-rail { display: none; }
+  .hz-step { min-height: 240px; padding: 28px; }
+  .hz-reel { min-height: 0; flex-direction: column; padding-top: 0; }
+  .hz-reel-photo { position: relative; width: 100%; height: 70vh; -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent); mask-image: linear-gradient(180deg, #000 50%, transparent); }
+  .hz-reel-copy { padding-left: 20px; margin-top: -80px; }
+  .hz-facts { grid-template-columns: 1fr 1fr; gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-hz] { opacity: 1; transform: none; filter: none; transition: none; }
+  [data-words] .w { opacity: 1; transition: none; }
+  .hz-reel-photo img { transform: none; }
+}
