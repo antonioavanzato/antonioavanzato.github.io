@@ -197,7 +197,6 @@ body ::selection { background: rgba(232,214,176,.35); color: #fff; }
    Блоки ниже первого экрана (hz-*): та же система, что у hero
    ============================================================ */
 .hz { position: relative; font-family: var(--hx-font); color: #fff; padding: clamp(96px, 14vw, 200px) 0; }
-.hz-wrap { max-width: 1440px; margin: 0 auto; padding: 0 56px; box-sizing: border-box; }
 .hz-label { display: flex; align-items: center; gap: 14px; margin: 0 0 40px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--hx-acc); }
 .hz-label span { font-variant-numeric: tabular-nums; color: rgba(255,255,255,.4); }
 .hz-label::after { content: ""; flex: 0 0 64px; height: 1px; background: linear-gradient(90deg, var(--hx-acc), transparent); }
@@ -271,13 +270,11 @@ html:not(.js) [data-hz] { opacity: 1; transform: none; filter: none; }
 .hz-facts dd { margin: 6px 0 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); }
 
 body .hz + .block { padding-top: 0; }
-body .block .wrap { max-width: 1440px; padding: 0 56px; }
 body .footer { border-top-color: rgba(255,255,255,.1); color: rgba(255,255,255,.45); }
 body .footer a { color: rgba(255,255,255,.6); }
 body .footer a:hover { color: var(--hx-acc); }
 
 @media (max-width: 1023px) {
-  .hz-wrap, body .block .wrap { padding: 0 20px; }
   .hz-about .hz-lede { margin-left: 0; }
   .hz-process-grid, .hz-seo-grid { grid-template-columns: 1fr; }
   .hz-services a { grid-template-columns: 1fr 44px; gap: 10px 16px; padding: 28px 0; }
@@ -551,3 +548,39 @@ body .section-label .line { flex: 0 0 64px; background: linear-gradient(90deg, v
   body .lede { font-size: 16px; }
   body .cookie-note .btn { min-height: 44px; }
 }
+
+/* ============================================================
+   Единая сетка сайта: контент 1328px по центру, поля 56 / 40 / 32 / 20px.
+   Все контейнеры, первый экран главной и кнопка «Меню» стоят по одним краям.
+   ============================================================ */
+:root { --c-max: 1328px; --c-pad: 56px; }
+@media (max-width: 1279px) { :root { --c-pad: 40px; } }
+@media (max-width: 1023px) { :root { --c-pad: 32px; } }
+@media (max-width: 760px)  { :root { --c-pad: 20px; } }
+/* край контента внутри блока на всю ширину (для absolute-элементов) */
+:root { --c-edge: max(var(--c-pad), calc((100% - var(--c-max)) / 2)); }
+
+body .wrap, body .wrap.narrow, .hz-wrap, .hz-foot, body .block .wrap {
+  width: 100%; max-width: calc(var(--c-max) + var(--c-pad) * 2); margin-left: auto; margin-right: auto;
+  padding-left: var(--c-pad); padding-right: var(--c-pad); box-sizing: border-box;
+}
+/* длинный текст (юридические страницы, вводные абзацы) остаётся удобной ширины, но с того же края */
+body .legal { max-width: 820px; }
+body[data-page="404"] .c-left { margin-left: 0; margin-right: 0; }
+.hz-final .hz-foot { left: 0; right: 0; margin: 0 auto; }
+.hz-final .hz-foot .footer { max-width: none; }
+
+/* первый экран главной: те же края, что у блоков ниже */
+@media (min-width: 1024px) {
+  .hx-copy, .hx-works-head, .hx-scroll { left: max(var(--c-pad), calc((100% - var(--c-max)) / 2)); }
+  .hx-works { left: max(var(--c-pad), calc((100% - var(--c-max)) / 2)); right: max(var(--c-pad), calc((100% - var(--c-max)) / 2)); }
+  .hx-photo figcaption { right: max(var(--c-pad), calc((100vw - var(--c-max)) / 2)); }
+}
+
+/* кнопка «Меню» стоит по правому краю контента */
+.hx-menu-btn { right: max(var(--c-pad), calc((100vw - 8px - var(--c-max)) / 2)); }
+@media (max-width: 1023px) { .hx-menu-btn { right: var(--c-pad); } }
+.hz-final .hz-foot { max-width: calc(var(--c-max) + var(--c-pad) * 2); }
+/* блок «Автор»: текст занимает правую половину сетки, а не 52% экрана */
+@media (min-width: 1024px) { .hz-reel-copy { padding-left: calc(var(--c-pad) + (100% - var(--c-pad) * 2) * .52); } }
+@media (max-width: 1023px) { .hx-stage { padding-left: var(--c-pad); padding-right: var(--c-pad); } .hz-reel-copy { padding-left: var(--c-pad); } }
