@@ -61,3 +61,46 @@
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
   addEventListener('resize', update); update();
 })();
+
+/* Психология чтения кейса: результат показываем сразу под заголовком
+   (клиент знает, ради чего читать), а призыв — на пике, сразу после цифр. */
+(function () {
+  'use strict';
+  var res = document.querySelector('.case-results');
+  if (!res) return;
+  var block = res.closest('.case-block');
+  if (block && !block.id) block.id = 'result';
+  var target = block ? block.id : '';
+
+  /* 1. «Результат» под вводным абзацем */
+  var lede = document.querySelector('.case-hero .case-lede');
+  var items = [].slice.call(res.querySelectorAll('.case-result')).slice(0, 3);
+  if (lede && items.length) {
+    var t = document.createElement('div');
+    t.className = 'case-teaser';
+    var html = '<span class="case-teaser-h">Результат</span><ul>';
+    items.forEach(function () { html += '<li><a href="#' + target + '"><b></b><span></span></a></li>'; });
+    t.innerHTML = html + '</ul>';
+    var lis = t.querySelectorAll('li');
+    items.forEach(function (it, i) {
+      var b = it.querySelector('b'), sp = it.querySelector('span');
+      lis[i].querySelector('b').textContent = b ? b.textContent.trim() : '';
+      lis[i].querySelector('span').textContent = sp ? sp.textContent.replace(/\s+/g, ' ').trim() : '';
+    });
+    lede.parentNode.insertBefore(t, lede.nextSibling);
+  }
+
+  /* 2. призыв сразу после результата (после ссылки на живой сайт, если она есть) */
+  var anchor = (block && block.querySelector('.case-live')) || res;
+  var cta = document.createElement('aside');
+  cta.className = 'case-mid';
+  cta.setAttribute('aria-label', 'Обсудить похожий проект');
+  cta.innerHTML =
+    '<div class="case-mid-t"><p class="case-mid-h">Хотите такой же результат?</p>' +
+    '<p class="case-mid-p">Расскажите о задаче — предложу структуру, сроки и цену за пару сообщений.</p></div>' +
+    '<div class="case-mid-a"><a class="hx-btn" href="contacts.html"><span>Обсудить проект</span><span class="hx-arr">' +
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+    '</span></a><a class="hx-ghost" href="pricing.html"><i aria-hidden="true"></i>Прайс</a></div>';
+  anchor.parentNode.insertBefore(cta, anchor.nextSibling);
+})();
