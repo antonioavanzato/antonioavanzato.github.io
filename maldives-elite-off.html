@@ -26,6 +26,8 @@ p{font-size:15px;line-height:1.55;color:var(--mu)}
 .en{margin-top:18px;padding-top:16px;border-top:1px solid rgba(239,232,220,.08);font-size:13px}
 .btn{margin-top:26px;display:inline-block;padding:13px 26px;border-radius:99px;border:1px solid rgba(0,169,196,.5);color:var(--ink);background:rgba(0,169,196,.12);font-size:14px;cursor:pointer;font-family:inherit}
 .btn:active{transform:scale(.97)}
+/* полный экран в Telegram: отступ под кнопки Telegram сверху и под «чёлку» */
+body{padding-top:calc(24px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))!important;padding-bottom:calc(24px + var(--tg-safe-area-inset-bottom,0px))!important}
 </style>
 </head>
 <body>
@@ -43,7 +45,7 @@ p{font-size:15px;line-height:1.55;color:var(--mu)}
 (function(){
   var APP = '/maldives-elite-miniapp/';
   var tg = window.Telegram && Telegram.WebApp;
-  try { if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor('#0f1b1e'); tg.setBackgroundColor && tg.setBackgroundColor('#0f1b1e'); } } catch (e) {}
+  try { if (tg) { tg.ready(); tg.expand(); try { if (/android|ios/.test(tg.platform) && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && !tg.isFullscreen) tg.requestFullscreen(); if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) {} tg.setHeaderColor && tg.setHeaderColor('#0f1b1e'); tg.setBackgroundColor && tg.setBackgroundColor('#0f1b1e'); } } catch (e) {}
   document.getElementById('close').onclick = function(){ try { if (tg && tg.close) { tg.close(); return; } } catch (e) {} history.back(); };
   // когда репозиторий снова публичный — GitHub Pages отдаёт приложение (200), переходим в него
   function check(){
