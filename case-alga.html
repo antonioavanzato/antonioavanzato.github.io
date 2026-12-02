@@ -29,14 +29,14 @@ ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Сайт турагентства на Мальдивах с CRM — кейс ALGA</title>
-<meta name="description" content="Сайт авторских туров на Мальдивах ALGA с нуля: две языковые версии, CRM с PWA-админкой и Telegram, мини-приложение в Telegram. 8-я строка Google.">
+<meta name="description" content="Сайт авторских туров на Мальдивах ALGA с нуля: две языковые версии, CRM с PWA-админкой и push-уведомлениями, мини-приложение в Telegram. 8-я строка Google.">
 <link rel="canonical" href="https://antonioavanzato.github.io/case-alga.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="AVANZATO">
 <meta property="og:title" content="Сайт турагентства на Мальдивах с CRM — кейс ALGA">
-<meta property="og:description" content="Сайт авторских туров на Мальдивах ALGA с нуля: две языковые версии, CRM с PWA-админкой и Telegram, мини-приложение в Telegram. 8-я строка Google.">
+<meta property="og:description" content="Сайт авторских туров на Мальдивах ALGA с нуля: две языковые версии, CRM с PWA-админкой и push-уведомлениями, мини-приложение в Telegram. 8-я строка Google.">
 <meta property="og:url" content="https://antonioavanzato.github.io/case-alga.html">
 <meta property="og:image" content="https://antonioavanzato.github.io/images/alga_tour.webp">
 <meta property="og:image:width" content="1600">
@@ -44,7 +44,7 @@ ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
 <meta property="og:image:alt" content="Первый экран сайта ALGA — авторские туры на Мальдивах">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Сайт турагентства на Мальдивах с CRM — кейс ALGA">
-<meta name="twitter:description" content="Сайт авторских туров на Мальдивах ALGA с нуля: две языковые версии, CRM с PWA-админкой и Telegram, мини-приложение в Telegram. 8-я строка Google.">
+<meta name="twitter:description" content="Сайт авторских туров на Мальдивах ALGA с нуля: две языковые версии, CRM с PWA-админкой и push-уведомлениями, мини-приложение в Telegram. 8-я строка Google.">
 <meta name="twitter:image" content="https://antonioavanzato.github.io/images/alga_tour.webp">
 <meta name="twitter:image:alt" content="Первый экран сайта ALGA — авторские туры на Мальдивах">
 <link rel="preload" as="font" type="font/woff2" href="fonts/onest-700-cyrillic.woff2" crossorigin>
@@ -77,7 +77,7 @@ ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
       "@type": "Article",
       "@id": "https://antonioavanzato.github.io/case-alga.html#article",
       "headline": "Сайт турагентства на Мальдивах с CRM — кейс ALGA",
-      "description": "Разбор проекта ALGA: сайт авторских туров на Мальдивах с нуля. Кастомный код, свои пресеты и логотип, две языковые версии, CRM с заявками в PWA-админку и Telegram, мини-приложение в Telegram.",
+      "description": "Разбор проекта ALGA: сайт авторских туров на Мальдивах с нуля. Кастомный код, свои пресеты и логотип, две языковые версии, CRM с заявками в PWA-админку с push-уведомлениями, мини-приложение в Telegram.",
       "inLanguage": "ru-RU",
       "datePublished": "2026-07-30",
       "dateModified": "2026-11-08",
@@ -140,7 +140,7 @@ ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
       "@type": "CreativeWork",
       "@id": "https://antonioavanzato.github.io/case-alga.html#project",
       "name": "Сайт ALGA",
-      "description": "Сайт авторских туров на Мальдивах ALGA: кастомный код, две языковые версии, фирменная колористика и CRM — заявки уходят в PWA-админку и Telegram.",
+      "description": "Сайт авторских туров на Мальдивах ALGA: кастомный код, две языковые версии, фирменная колористика и CRM — заявки уходят в PWA-админку с push-уведомлениями.",
       "url": "https://alga-tour.com",
       "genre": "Веб-сайт",
       "inLanguage": "ru-RU",
@@ -191,7 +191,7 @@ ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
         "Цифра новых заявок на иконке приложения",
         "Карточка заявки с датами, количеством гостей, островом выезда и трансфером",
         "Связь с туристом: WhatsApp, Telegram, звонок, копирование номера",
-        "Push-уведомления и звук о новой заявке, дублирование в Telegram-канал",
+        "Push-уведомления и звук о новой заявке, число новых заявок на иконке",
         "Бэкенд на Яндекс Облаке: приём заявок с защитой от спама, рассылка уведомлений с повторами"
       ],
       "screenshot": {
@@ -399,8 +399,8 @@ ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
           <li>форма отправляет заявку в систему приёма заявок</li>
           <li>заявка попадает в <strong>собственную админку</strong> — приложение,
             установленное на телефонах администраторов как PWA, с push-уведомлениями</li>
-          <li>и дублируется в <strong>закрытый Telegram-канал</strong> через бота —
-            тоже пушем, чтобы точно не пропустить</li>
+          <li>и сразу приходит <strong>push-уведомлением</strong> на телефон,
+            а на иконке приложения загорается число новых заявок, чтобы точно не пропустить</li>
         </ul>
         <p>Результат: <strong>рутина ушла, а все заявки собраны в одном месте
           и структурированы.</strong> Владельцы видят поток брони, а не хаос
@@ -513,7 +513,7 @@ ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
           </div>
           <div class="case-result">
             <b>CRM</b>
-            <span>заявки в свою PWA-админку с push и в Telegram</span>
+            <span>заявки в свою PWA-админку с push-уведомлениями</span>
           </div>
           <div class="case-result">
             <b>2 языка</b>
