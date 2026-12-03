@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://functions.yandexcloud.net https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.ru wss://mc.yandex.com; frame-src https://mc.yandex.ru https://mc.yandex.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script>/* встречная шторка: если пришли по внутренней ссылке, страница проявляется из фона, без вспышки */
+document.documentElement.classList.add('js');try{if(sessionStorage.getItem('nav-veil')){document.documentElement.classList.add('arriving');sessionStorage.removeItem('nav-veil')}}catch(e){}</script>
+<!-- Аналитика (GA4 + Яндекс.Метрика): грузится асинхронно после DOMContentLoaded -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0PPJBJFKL2');
+window.ym=window.ym||function(){(ym.a=ym.a||[]).push(arguments)};ym.l=1*new Date();
+ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+(function(){
+  var done=false;
+  function add(s){var e=document.createElement('script');e.async=true;e.src=s;document.head.appendChild(e)}
+  function go(){
+    if(done)return;done=true;
+    add('https://www.googletagmanager.com/gtag/js?id=G-0PPJBJFKL2');
+    add('https://mc.yandex.ru/metrika/tag.js');
+  }
+  window.avConsentGranted=go; // оставляем, чтобы не сломать вызов из scripts/site.js
+  var c=null;try{c=localStorage.getItem('cookie-notice-ack')}catch(e){}
+  if(c!=='0'){
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go,{once:true});
+    else go();
+  }
+})();
+</script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PWA и мини-приложения в Telegram под ключ — Аванзато</title>
+<meta name="description" content="Приложения для бизнеса: PWA с установкой на телефон без App Store и мини-приложения в Telegram. 7 работающих приложений, Telegram от 45 000 ₽.">
+<meta name="keywords" content="PWA приложение, мини-приложение Telegram, Telegram Mini App, разработка приложения для бизнеса, CRM для заявок, онлайн-запись, приложение без App Store, Казань">
+<link rel="canonical" href="https://antonioavanzato.github.io/apps.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="AVANZATO">
+<meta property="og:title" content="PWA и мини-приложения в Telegram — Антон Аванзато">
+<meta property="og:description" content="Приложения для бизнеса: PWA и мини-приложения в Telegram — CRM, онлайн-запись, каталог и оплата. Реальные проекты со скриншотами.">
+<meta property="og:url" content="https://antonioavanzato.github.io/apps.html">
+<meta property="og:image" content="https://antonioavanzato.github.io/images/og-apps.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Приложения на трёх iPhone — PWA и мини-приложения в Telegram, AVANZATO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PWA и мини-приложения в Telegram — Антон Аванзато">
+<meta name="twitter:description" content="Приложения для бизнеса: PWA и мини-приложения в Telegram — CRM, онлайн-запись, каталог и оплата. Реальные проекты со скриншотами.">
+<meta name="twitter:image" content="https://antonioavanzato.github.io/images/og-apps.jpg">
+<link rel="preload" as="image" href="images/alga-admin.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/onest-700-cyrillic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/onest-400-cyrillic.woff2" crossorigin>
+<link rel="stylesheet" href="styles/fonts.css?v=20260813a">
+<meta name="yandex-verification" content="699203dd35feea7b">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=4">
+<link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=4">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png?v=4">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=4">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Avanzato">
+<link rel="stylesheet" href="styles/main.css?v=20261202d">
+<link rel="stylesheet" href="styles/theme.css?v=20261202d">
+<link rel="stylesheet" href="styles/champagne.css?v=20261203c">
+<link rel="stylesheet" href="styles/apps.css?v=20261203a">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://antonioavanzato.github.io/apps.html#webpage",
+   "url": "https://antonioavanzato.github.io/apps.html",
+   "name": "PWA и мини-приложения в Telegram под ключ — Аванзато",
+   "description": "Приложения для бизнеса: PWA с установкой на телефон без App Store и мини-приложения в Telegram. 7 работающих приложений, Telegram от 45 000 ₽.",
+   "inLanguage": "ru-RU",
+   "isPartOf": {
+    "@id": "https://antonioavanzato.github.io/#website"
+   },
+   "about": {
+    "@id": "https://antonioavanzato.github.io/apps.html#service"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://antonioavanzato.github.io/images/alga-admin.webp",
+    "width": 3200,
+    "height": 2070
+   },
+   "breadcrumb": {
+    "@id": "https://antonioavanzato.github.io/apps.html#breadcrumb"
+   },
+   "mainEntity": {
+    "@id": "https://antonioavanzato.github.io/apps.html#apps"
+   },
+   "dateModified": "2026-12-03",
+   "author": {
+    "@id": "https://antonioavanzato.github.io/#person"
+   }
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://antonioavanzato.github.io/apps.html#apps",
+   "name": "Приложения Антона Аванзато",
+   "numberOfItems": 7,
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "CRM турагентства — ALGA",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "PWA · CRM",
+      "operatingSystem": "iOS, Android (PWA)",
+      "description": "Все заявки с сайта и из Telegram в одном приложении на телефоне администратора. Ставится с сайта, без App Store.",
+      "image": "https://antonioavanzato.github.io/images/alga-admin.webp",
+      "screenshot": [
+       "https://antonioavanzato.github.io/images/alga-admin.webp"
+      ],
+      "url": "https://antonioavanzato.github.io/apps.html#alga-crm",
+      "sameAs": "https://antonioavanzato.github.io/case-alga.html",
+      "featureList": [
+       "Вкладки статусов со счётчиками, новые заявки «пульсируют»",
+       "Связь с туристом в одно касание: WhatsApp, Telegram, звонок",
+       "Календарь поездок и статистика по источникам",
+       "Push-уведомление и цифра заявок на иконке"
+      ],
+      "creator": {
+       "@id": "https://antonioavanzato.github.io/#person"
+      },
+      "inLanguage": "ru"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Каталог и запись в Telegram — ALGA",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Telegram Mini App",
+      "operatingSystem": "Telegram",
+      "description": "Туры, экскурсии, отели и дайвинг открываются прямо в чате бота. Заявки идут в ту же CRM, что и с сайта.",
+      "image": "https://antonioavanzato.github.io/images/alga-tg-app.webp",
+      "screenshot": [
+       "https://antonioavanzato.github.io/images/alga-tg-app.webp",
+       "https://antonioavanzato.github.io/images/alga-tg-app-2.webp",
+       "https://antonioavanzato.github.io/images/alga-tg-app-3.webp"
+      ],
+      "url": "https://antonioavanzato.github.io/apps.html#alga-tg",
+      "sameAs": "https://antonioavanzato.github.io/case-alga.html",
+      "featureList": [
+       "Плитки услуг и ближайшие даты тура карточками",
+       "Заявка с уже подставленными датами",
+       "Пресеты со сравнением «до/после»",
+       "Русский и английский по языку Telegram, цены в долларах"
+      ],
+      "creator": {
+       "@id": "https://antonioavanzato.github.io/#person"
+      },
+      "inLanguage": "ru"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "«Журнал Зала» для тренера — Яна Самойлова",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "PWA · рабочее приложение",
+      "operatingSystem": "iOS (PWA)",
+      "description": "Личное приложение тренера: клиенты, тренировки, прогресс и абонементы вместо заметок и памяти.",
+      "image": "https://antonioavanzato.github.io/images/yanapro-journal-1.webp",
+      "screenshot": [
+       "https://antonioavanzato.github.io/images/yanapro-journal-1.webp",
+       "https://antonioavanzato.github.io/images/yanapro-journal-2.webp",
+       "https://antonioavanzato.github.io/images/yanapro-journal-3.webp"
+      ],
+      "url": "https://antonioavanzato.github.io/apps.html#yana-journal",
+      "sameAs": "https://antonioavanzato.github.io/case-yana-samoylova.html",
+      "featureList": [
+       "Сводка дня: кто следующий и через сколько",
+       "Журнал подходов «кг × повторы» с подсказкой прошлого раза",
+       "График прогресса и отметка «Рекорд»",
+       "Абонементы, расписание и push-напоминания, работа без интернета"
+      ],
+      "creator": {
+       "@id": "https://antonioavanzato.github.io/#person"
+      },
+      "inLanguage": "ru"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Запись на тренировку в два касания — Яна Самойлова",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Telegram Mini App",
+      "operatingSystem": "Telegram",
+      "description": "Клиенты записываются, не выходя из Telegram. Расписание то же, что у формы на сайте.",
+      "image": "https://antonioavanzato.github.io/images/yana-tg-app.webp",
+      "screenshot": [
+       "https://antonioavanzato.github.io/images/yana-tg-app.webp",
+       "https://antonioavanzato.github.io/images/yana-tg-app-2.webp",
+       "https://antonioavanzato.github.io/images/yana-tg-app-3.webp"
+      ],
+      "url": "https://antonioavanzato.github.io/apps.html#yana-tg",
+      "sameAs": "https://antonioavanzato.github.io/case-yana-samoylova.html",
+      "featureList": [
+       "Календарь на месяц со свободными часами",
+       "Нажатие на абонемент сразу открывает запись",
+       "Ник Telegram подставляется сам",
+       "Нет окон — кнопки «Написать» вместо пустой формы"
+      ],
+      "creator": {
+       "@id": "https://antonioavanzato.github.io/#person"
+      },
+      "inLanguage": "ru"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Система онлайн-записи — Дарья Лукьянова",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "PWA · онлайн-запись",
+      "operatingSystem": "iOS, Android (PWA)",
+      "description": "Ученик сам выбирает свободное время на сайте, преподаватель подтверждает заявку в приложении на телефоне.",
+      "image": "https://antonioavanzato.github.io/images/daria-admin-1.webp",
+      "screenshot": [
+       "https://antonioavanzato.github.io/images/daria-admin-1.webp",
+       "https://antonioavanzato.github.io/images/daria-admin-2.webp"
+      ],
+      "url": "https://antonioavanzato.github.io/apps.html#daria-booking",
+      "sameAs": "https://antonioavanzato.github.io/case-daria-lukianova.html",
+      "featureList": [
+       "«Окна» на дату или сразу на недели вперёд",
+       "Свободное время считается само",
+       "Защита от двойной записи",
+       "Связь с учеником: звонок, iMessage, Telegram, WhatsApp"
+      ],
+      "creator": {
+       "@id": "https://antonioavanzato.github.io/#person"
+      },
+      "inLanguage": "ru"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Заявки с квиза в телефоне — ОПОРА",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "PWA · CRM",
+      "operatingSystem": "iOS, Android (PWA)",
+      "description": "Заявки с квиза приходят push-уведомлением, а приложение само подсказывает подходящий пакет услуг.",
+      "image": "https://antonioavanzato.github.io/images/opora-admin.webp",
+      "screenshot": [
+       "https://antonioavanzato.github.io/images/opora-admin.webp"
+      ],
+      "url": "https://antonioavanzato.github.io/apps.html#opora-crm",
+      "sameAs": "https://antonioavanzato.github.io/case-opora.html",
+      "featureList": [
+       "Статусы от «новая» до «клиент»",
+       "Ответы квиза и рекомендуемый пакет в карточке",
+       "Массовые действия и выгрузка в CSV",
+       "Бэкенд на Яндекс Облаке за 0 ₽ в месяц"
+      ],
+      "creator": {
+       "@id": "https://antonioavanzato.github.io/#person"
+      },
+      "inLanguage": "ru"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "Запись и магазин пресетов — Avanzato",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Telegram Mini App",
+      "operatingSystem": "Telegram",
+      "description": "Короткая версия сайта внутри бота: запись на съёмку, обучение и покупка пресетов через СБП. Заявки дублируются в iOS-админку.",
+      "image": "https://antonioavanzato.github.io/images/avanzato-tg-app.webp",
+      "screenshot": [
+       "https://antonioavanzato.github.io/images/avanzato-tg-app.webp",
+       "https://antonioavanzato.github.io/images/avanzato-tg-app-2.webp",
+       "https://antonioavanzato.github.io/images/avanzato-tg-app-3.webp"
+      ],
+      "url": "https://antonioavanzato.github.io/apps.html#avanzato-tg",
+      "sameAs": "https://antonioavanzato.github.io/case-avanzato.html",
+      "featureList": [
+       "Сравнение «до/после» на ползунке",
+       "Плавающая кнопка покупки и оплата через СБП",
+       "Полноэкранный режим, свайп «Назад», тактильный отклик",
+       "Заявки в бот и в собственное iOS-приложение"
+      ],
+      "creator": {
+       "@id": "https://antonioavanzato.github.io/#person"
+      },
+      "inLanguage": "ru"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://antonioavanzato.github.io/apps.html#service",
+   "name": "Разработка PWA и мини-приложений в Telegram",
+   "serviceType": [
+    "PWA-приложения",
+    "Telegram Mini Apps",
+    "CRM и админки для заявок",
+    "Системы онлайн-записи"
+   ],
+   "provider": {
+    "@id": "https://antonioavanzato.github.io/#business"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Россия"
+    },
+    {
+     "@type": "Place",
+     "name": "Весь мир — работа удалённо"
+    }
+   ],
+   "url": "https://antonioavanzato.github.io/apps.html",
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Приложения",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Мини-приложение в Telegram — визитка"
+      },
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "minPrice": 45000,
+       "priceCurrency": "RUB"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Мини-приложение в Telegram с каталогом и двумя языками"
+      },
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "minPrice": 90000,
+       "priceCurrency": "RUB"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Система заявок с PWA-админкой"
+      },
+      "priceSpecification": {
+       "@type": "PriceSpecification",
+       "minPrice": 20000,
+       "priceCurrency": "RUB"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://antonioavanzato.github.io/apps.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Что такое PWA-приложение?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Это сайт, который устанавливается на телефон как обычное приложение: иконка на экране, запуск в одно касание, push-уведомления и работа без интернета. Ставится прямо из браузера на iPhone и Android, без App Store и Google Play, поэтому не нужно платить магазину и ждать проверки."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Что такое мини-приложение в Telegram?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Это приложение, которое открывается внутри Telegram по кнопке в боте. Клиенту ничего не нужно скачивать: каталог, цены, запись и оплата работают прямо в мессенджере. Подходит бизнесу, чьи клиенты и так пишут в Telegram."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Сколько стоит приложение?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Мини-приложение в Telegram — визитка от 45 000 ₽, с каталогом, автообновлением с сайта и двумя языками от 90 000 ₽. Система заявок с PWA-админкой — от 20 000 ₽ отдельно или +25 000 ₽ при заказе сайта. Рабочие приложения под задачу (CRM, онлайн-запись, журнал) считаются по брифу."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Сколько времени занимает разработка?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Мини-приложение-визитка в Telegram и система заявок — около 1–2 недель. Приложение под конкретную задачу с расписанием, абонементами или статистикой — от 2–4 недель, в зависимости от объёма."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Нужен ли сайт, чтобы сделать приложение?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Нет. Мини-приложение в Telegram и PWA можно заказать отдельно. Но вместе с сайтом они сильнее: сайт приводит клиентов из Яндекса и Google, а приложение принимает заявки и помогает с ними работать."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Где хранятся данные клиентов?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "В вашем аккаунте Яндекс Облака на серверах в России, с учётом 152-ФЗ. Небольшому бизнесу обычно хватает бесплатных лимитов, поэтому за сервер платить не нужно. Доступ к заявкам только после входа."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://antonioavanzato.github.io/apps.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Главная",
+     "item": "https://antonioavanzato.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Кейсы",
+     "item": "https://antonioavanzato.github.io/portfolio.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Приложения",
+     "item": "https://antonioavanzato.github.io/apps.html"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://antonioavanzato.github.io/#person",
+   "name": "Антон Аванзато",
+   "jobTitle": "Веб-разработчик, дизайнер",
+   "url": "https://antonioavanzato.github.io/",
+   "sameAs": [
+    "https://t.me/avanzato"
+   ],
+   "knowsAbout": [
+    "PWA",
+    "Telegram Mini Apps",
+    "Веб-разработка",
+    "SEO"
+   ]
+  },
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://antonioavanzato.github.io/#business",
+   "name": "AVANZATO — разработка сайтов",
+   "url": "https://antonioavanzato.github.io/",
+   "image": "https://antonioavanzato.github.io/images/Cover.jpg",
+   "priceRange": "от 20 000 ₽",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Казань",
+    "addressRegion": "Республика Татарстан",
+    "addressCountry": "RU"
+   },
+   "founder": {
+    "@id": "https://antonioavanzato.github.io/#person"
+   },
+   "sameAs": [
+    "https://t.me/avanzato"
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body data-page="portfolio">
+<main id="main">
+
+<header class="ap-hero">
+  <div class="hz-wrap">
+    <nav class="ap-crumbs" aria-label="Хлебные крошки" data-hz><a href="index.html">Главная</a><span aria-hidden="true">/</span><a href="portfolio.html">Кейсы</a><span aria-hidden="true">/</span><span aria-current="page">Приложения</span></nav>
+    <div class="ap-switch" role="tablist" aria-label="Раздел кейсов" data-hz style="--d:1">
+      <a href="portfolio.html" role="tab" aria-selected="false">Сайты <span>10</span></a>
+      <a href="apps.html" role="tab" aria-selected="true" aria-current="page">Приложения <span>7</span></a>
+    </div>
+    <h1 class="ap-title" data-hz style="--d:2"><span class="ap-kicker">PWA и мини-приложения в Telegram</span>Приложения, которые <em>работают на бизнес.</em></h1>
+    <div class="ap-hero-row" data-hz style="--d:3">
+      <p class="hz-lede">CRM для заявок, онлайн-запись, рабочий журнал и каталог с оплатой. Ставятся на телефон с сайта без App Store или открываются прямо в Telegram. Ниже — реальные приложения клиентов со скриншотами.</p>
+      <ul class="ap-facts">
+        <li><b>7</b><span>приложений в работе</span></li>
+        <li><b>0 ₽</b><span>магазинам приложений</span></li>
+        <li><b>1–4</b><span>недели разработки</span></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<section class="hz ap-kinds" aria-labelledby="ap-kinds-t">
+  <div class="hz-wrap">
+    <p class="hz-label" data-hz><span>01</span>Что это такое</p>
+    <h2 class="hz-h" id="ap-kinds-t" data-hz>Два формата — <em>одна задача:</em><br>меньше рутины, больше заявок.</h2>
+    <div class="ap-kinds-grid">
+      <article class="ap-kind" data-hz style="--d:1">
+        <span class="ap-kind-ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 8.5h6M21 38.5h6"/><path class="ic-a" d="M24 15v12m-5-5 5 5 5-5"/></svg></span>
+        <h3>PWA-приложение</h3>
+        <p>Сайт, который ставится на телефон как приложение: иконка на экране, push-уведомления, работа без интернета. Устанавливается из браузера на iPhone и Android — без App Store и Google Play.</p>
+        <p class="ap-kind-for"><b>Подходит для:</b> CRM и заявок, онлайн-записи, рабочих приложений сотрудника.</p>
+      </article>
+      <article class="ap-kind" data-hz style="--d:2">
+        <span class="ap-kind-ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M42 7 5 21.5l11 4.5L37 12 20 28.5 20.5 40l6-7.5 9 6.5z"/><path class="ic-a" d="M20 28.5l15.5 10.5"/></svg></span>
+        <h3>Мини-приложение в Telegram</h3>
+        <p>Приложение внутри бота: каталог, цены, запись и оплата прямо в мессенджере. Клиенту ничего не нужно скачивать — одно касание по кнопке в чате.</p>
+        <p class="ap-kind-for"><b>Подходит для:</b> записи клиентов, каталога услуг, продажи цифровых товаров.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="hz ap-show" id="apps" aria-labelledby="ap-show-t">
+  <div class="hz-wrap">
+    <div class="ap-show-head">
+      <div>
+        <p class="hz-label" data-hz><span>02</span>Витрина</p>
+        <h2 class="hz-h" id="ap-show-t" data-hz>Приложения <em>в деле.</em></h2>
+      </div>
+      <div class="ap-filter" role="group" aria-label="Фильтр по типу приложения" data-hz style="--d:1">
+        <button type="button" class="ap-chip is-on" data-f="all" aria-pressed="true">Все <span>7</span></button>
+        <button type="button" class="ap-chip" data-f="pwa" aria-pressed="false">PWA <span>4</span></button>
+        <button type="button" class="ap-chip" data-f="tg" aria-pressed="false">Telegram <span>3</span></button>
+      </div>
+    </div>
+    <div class="ap-list">
+      <article class="ap-card" id="alga-crm" data-type="pwa" data-hz>
+        <div class="ap-media"><div class="ap-frame"><img class="ap-shot is-on" src="images/alga-admin.webp" alt="PWA-админка ALGA на трёх iPhone: календарь поездок, список заявок со статусами и карточка заявки" width="3200" height="2070" loading="eager" decoding="async"></div></div>
+        <div class="ap-body">
+          <p class="ap-meta"><span class="ap-tag ap-tag--pwa">PWA · CRM</span><span class="ap-num">01</span></p>
+          <h3 class="ap-name">CRM турагентства</h3>
+          <p class="ap-client">ALGA · Авторские туры на Мальдивах</p>
+          <p class="ap-lede">Все заявки с сайта и из Telegram в одном приложении на телефоне администратора. Ставится с сайта, без App Store.</p>
+          <ul class="ap-feats"><li>Вкладки статусов со счётчиками, новые заявки «пульсируют»</li><li>Связь с туристом в одно касание: WhatsApp, Telegram, звонок</li><li>Календарь поездок и статистика по источникам</li><li>Push-уведомление и цифра заявок на иконке</li></ul>
+          <a class="ap-link" href="case-alga.html">Разбор проекта ALGA <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+      <article class="ap-card" id="alga-tg" data-type="tg" data-hz>
+        <div class="ap-media"><div class="ap-frame"><img class="ap-shot is-on" src="images/alga-tg-app.webp" alt="Telegram-приложение ALGA: главная с плитками услуг, даты тура и пресеты" width="1600" height="1035" loading="lazy" decoding="async"><img class="ap-shot" src="images/alga-tg-app-2.webp" alt="Telegram-приложение ALGA: экскурсии с ценами и заявка на авторский тур" width="1600" height="1035" loading="lazy" decoding="async" aria-hidden="true"><img class="ap-shot" src="images/alga-tg-app-3.webp" alt="Telegram-приложение ALGA: заявка на дайвинг и раздел пресетов" width="1600" height="1035" loading="lazy" decoding="async" aria-hidden="true"></div><div class="ap-dots" role="group" aria-label="Экраны приложения"><button type="button" class="ap-dot is-on" aria-label="Экран 1 из 3" aria-pressed="true"></button><button type="button" class="ap-dot" aria-label="Экран 2 из 3" aria-pressed="false"></button><button type="button" class="ap-dot" aria-label="Экран 3 из 3" aria-pressed="false"></button></div></div>
+        <div class="ap-body">
+          <p class="ap-meta"><span class="ap-tag ap-tag--tg">Telegram Mini App</span><span class="ap-num">02</span></p>
+          <h3 class="ap-name">Каталог и запись в Telegram</h3>
+          <p class="ap-client">ALGA · Авторские туры на Мальдивах</p>
+          <p class="ap-lede">Туры, экскурсии, отели и дайвинг открываются прямо в чате бота. Заявки идут в ту же CRM, что и с сайта.</p>
+          <ul class="ap-feats"><li>Плитки услуг и ближайшие даты тура карточками</li><li>Заявка с уже подставленными датами</li><li>Пресеты со сравнением «до/после»</li><li>Русский и английский по языку Telegram, цены в долларах</li></ul>
+          <a class="ap-link" href="case-alga.html">Разбор проекта ALGA <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+      <article class="ap-card" id="yana-journal" data-type="pwa" data-hz>
+        <div class="ap-media"><div class="ap-frame"><img class="ap-shot is-on" src="images/yanapro-journal-1.webp" alt="Приложение «Журнал Зала»: сводка дня и карточка клиента" width="1600" height="1035" loading="lazy" decoding="async"><img class="ap-shot" src="images/yanapro-journal-2.webp" alt="«Журнал Зала»: расписание тренировок и push-уведомления на iPhone" width="1600" height="1035" loading="lazy" decoding="async" aria-hidden="true"><img class="ap-shot" src="images/yanapro-journal-3.webp" alt="«Журнал Зала»: раздел заявок с сайта и кнопки связи" width="1600" height="1035" loading="lazy" decoding="async" aria-hidden="true"></div><div class="ap-dots" role="group" aria-label="Экраны приложения"><button type="button" class="ap-dot is-on" aria-label="Экран 1 из 3" aria-pressed="true"></button><button type="button" class="ap-dot" aria-label="Экран 2 из 3" aria-pressed="false"></button><button type="button" class="ap-dot" aria-label="Экран 3 из 3" aria-pressed="false"></button></div></div>
+        <div class="ap-body">
+          <p class="ap-meta"><span class="ap-tag ap-tag--pwa">PWA · рабочее приложение</span><span class="ap-num">03</span></p>
+          <h3 class="ap-name">«Журнал Зала» для тренера</h3>
+          <p class="ap-client">Яна Самойлова · Фитнес-тренер, Казань</p>
+          <p class="ap-lede">Личное приложение тренера: клиенты, тренировки, прогресс и абонементы вместо заметок и памяти.</p>
+          <ul class="ap-feats"><li>Сводка дня: кто следующий и через сколько</li><li>Журнал подходов «кг × повторы» с подсказкой прошлого раза</li><li>График прогресса и отметка «Рекорд»</li><li>Абонементы, расписание и push-напоминания, работа без интернета</li></ul>
+          <a class="ap-link" href="case-yana-samoylova.html">Разбор проекта Яна Самойлова <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+      <article class="ap-card" id="yana-tg" data-type="tg" data-hz>
+        <div class="ap-media"><div class="ap-frame"><img class="ap-shot is-on" src="images/yana-tg-app.webp" alt="Telegram-приложение Яны Самойловой: главная, цены и календарь записи" width="1600" height="1035" loading="lazy" decoding="async"><img class="ap-shot" src="images/yana-tg-app-2.webp" alt="Telegram-приложение Яны Самойловой: методика, условия и форма записи" width="1600" height="1035" loading="lazy" decoding="async" aria-hidden="true"><img class="ap-shot" src="images/yana-tg-app-3.webp" alt="Telegram-приложение Яны Самойловой: выбранный пакет и календарь следующего месяца" width="1600" height="1035" loading="lazy" decoding="async" aria-hidden="true"></div><div class="ap-dots" role="group" aria-label="Экраны приложения"><button type="button" class="ap-dot is-on" aria-label="Экран 1 из 3" aria-pressed="true"></button><button type="button" class="ap-dot" aria-label="Экран 2 из 3" aria-pressed="false"></button><button type="button" class="ap-dot" aria-label="Экран 3 из 3" aria-pressed="false"></button></div></div>
+        <div class="ap-body">
+          <p class="ap-meta"><span class="ap-tag ap-tag--tg">Telegram Mini App</span><span class="ap-num">04</span></p>
+          <h3 class="ap-name">Запись на тренировку в два касания</h3>
+          <p class="ap-client">Яна Самойлова · Фитнес-тренер, Казань</p>
+          <p class="ap-lede">Клиенты записываются, не выходя из Telegram. Расписание то же, что у формы на сайте.</p>
+          <ul class="ap-feats"><li>Календарь на месяц со свободными часами</li><li>Нажатие на абонемент сразу открывает запись</li><li>Ник Telegram подставляется сам</li><li>Нет окон — кнопки «Написать» вместо пустой формы</li></ul>
+          <a class="ap-link" href="case-yana-samoylova.html">Разбор проекта Яна Самойлова <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+      <article class="ap-card" id="daria-booking" data-type="pwa" data-hz>
+        <div class="ap-media"><div class="ap-frame"><img class="ap-shot is-on" src="images/daria-admin-1.webp" alt="PWA-приложение онлайн-записи Дарьи Лукьяновой: заявки, карточка ученика и календарь" width="1600" height="1035" loading="lazy" decoding="async"><img class="ap-shot" src="images/daria-admin-2.webp" alt="Приложение онлайн-записи: календарь свободных окон" width="1600" height="1035" loading="lazy" decoding="async" aria-hidden="true"></div><div class="ap-dots" role="group" aria-label="Экраны приложения"><button type="button" class="ap-dot is-on" aria-label="Экран 1 из 2" aria-pressed="true"></button><button type="button" class="ap-dot" aria-label="Экран 2 из 2" aria-pressed="false"></button></div></div>
+        <div class="ap-body">
+          <p class="ap-meta"><span class="ap-tag ap-tag--pwa">PWA · онлайн-запись</span><span class="ap-num">05</span></p>
+          <h3 class="ap-name">Система онлайн-записи</h3>
+          <p class="ap-client">Дарья Лукьянова · Преподаватель вокала, Казань</p>
+          <p class="ap-lede">Ученик сам выбирает свободное время на сайте, преподаватель подтверждает заявку в приложении на телефоне.</p>
+          <ul class="ap-feats"><li>«Окна» на дату или сразу на недели вперёд</li><li>Свободное время считается само</li><li>Защита от двойной записи</li><li>Связь с учеником: звонок, iMessage, Telegram, WhatsApp</li></ul>
+          <a class="ap-link" href="case-daria-lukianova.html">Разбор проекта Дарья Лукьянова <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+      <article class="ap-card" id="opora-crm" data-type="pwa" data-hz>
+        <div class="ap-media"><div class="ap-frame"><img class="ap-shot is-on" src="images/opora-admin.webp" alt="PWA-админка ОПОРА: список заявок, карточка с ответами квиза и массовый выбор" width="1600" height="1035" loading="lazy" decoding="async"></div></div>
+        <div class="ap-body">
+          <p class="ap-meta"><span class="ap-tag ap-tag--pwa">PWA · CRM</span><span class="ap-num">06</span></p>
+          <h3 class="ap-name">Заявки с квиза в телефоне</h3>
+          <p class="ap-client">ОПОРА · Бухгалтерия, Казань</p>
+          <p class="ap-lede">Заявки с квиза приходят push-уведомлением, а приложение само подсказывает подходящий пакет услуг.</p>
+          <ul class="ap-feats"><li>Статусы от «новая» до «клиент»</li><li>Ответы квиза и рекомендуемый пакет в карточке</li><li>Массовые действия и выгрузка в CSV</li><li>Бэкенд на Яндекс Облаке за 0 ₽ в месяц</li></ul>
+          <a class="ap-link" href="case-opora.html">Разбор проекта ОПОРА <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+      <article class="ap-card" id="avanzato-tg" data-type="tg" data-hz>
+        <div class="ap-media"><div class="ap-frame"><img class="ap-shot is-on" src="images/avanzato-tg-app.webp" alt="Telegram-приложение Avanzato: главное меню, пресеты и сравнение «до/после»" width="1600" height="1035" loading="lazy" decoding="async"><img class="ap-shot" src="images/avanzato-tg-app-2.webp" alt="Telegram-приложение Avanzato: «Обо мне», портфолио и цены на съёмку" width="1600" height="1035" loading="lazy" decoding="async" aria-hidden="true"><img class="ap-shot" src="images/avanzato-tg-app-3.webp" alt="Telegram-приложение Avanzato: обучение и комплект пресетов с кнопкой покупки" width="1600" height="1035" loading="lazy" decoding="async" aria-hidden="true"></div><div class="ap-dots" role="group" aria-label="Экраны приложения"><button type="button" class="ap-dot is-on" aria-label="Экран 1 из 3" aria-pressed="true"></button><button type="button" class="ap-dot" aria-label="Экран 2 из 3" aria-pressed="false"></button><button type="button" class="ap-dot" aria-label="Экран 3 из 3" aria-pressed="false"></button></div></div>
+        <div class="ap-body">
+          <p class="ap-meta"><span class="ap-tag ap-tag--tg">Telegram Mini App</span><span class="ap-num">07</span></p>
+          <h3 class="ap-name">Запись и магазин пресетов</h3>
+          <p class="ap-client">Avanzato · Фотограф, Казань</p>
+          <p class="ap-lede">Короткая версия сайта внутри бота: запись на съёмку, обучение и покупка пресетов через СБП. Заявки дублируются в iOS-админку.</p>
+          <ul class="ap-feats"><li>Сравнение «до/после» на ползунке</li><li>Плавающая кнопка покупки и оплата через СБП</li><li>Полноэкранный режим, свайп «Назад», тактильный отклик</li><li>Заявки в бот и в собственное iOS-приложение</li></ul>
+          <a class="ap-link" href="case-avanzato.html">Разбор проекта Avanzato <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <p class="ap-note" data-hz>Имена, телефоны и расписания на скриншотах демонстрационные.</p>
+  </div>
+</section>
+
+<section class="hz ap-price" aria-labelledby="ap-price-t">
+  <div class="hz-wrap">
+    <p class="hz-label" data-hz><span>03</span>Стоимость</p>
+    <h2 class="hz-h" id="ap-price-t" data-hz>Понятные цены, <em>без сюрпризов.</em></h2>
+    <div class="ap-price-grid">
+      <article class="ap-p" data-hz style="--d:1"><p class="ap-p-k">Telegram</p><h3>Мини-приложение — визитка</h3><p class="ap-p-v">от 45&nbsp;000&nbsp;₽</p><p>Услуги, цены, портфолио и заявка в боте, оформление бота.</p></article>
+      <article class="ap-p" data-hz style="--d:2"><p class="ap-p-k">Telegram</p><h3>Мини-приложение с каталогом</h3><p class="ap-p-v">от 90&nbsp;000&nbsp;₽</p><p>Каталог с автообновлением с сайта, две языковые версии, оплата.</p></article>
+      <article class="ap-p" data-hz style="--d:3"><p class="ap-p-k">PWA</p><h3>Система заявок с админкой</h3><p class="ap-p-v">от 20&nbsp;000&nbsp;₽</p><p>Форма, PWA-админка и уведомления в Telegram по 152-ФЗ. С сайтом — +25&nbsp;000&nbsp;₽. <a href="leads-system.html">Живое демо</a></p></article>
+    </div>
+    <p class="ap-price-more" data-hz>CRM, онлайн-запись и рабочие приложения под задачу считаются по брифу. <a class="hz-more" href="pricing.html">Весь прайс <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </div>
+</section>
+
+<section class="hz hz-faq" id="faq" aria-labelledby="ap-faq-t">
+  <div class="hz-wrap hz-faq-grid">
+    <div>
+      <p class="hz-label" data-hz><span>04</span>Вопросы</p>
+      <h2 class="hz-h" id="ap-faq-t" data-hz>Коротко <em>о приложениях.</em></h2>
+    </div>
+    <div class="hz-faq-list">
+      <details class="hz-q" data-hz style="--d:0"><summary><h3>Что такое PWA-приложение?</h3><span class="hz-q-i" aria-hidden="true"></span></summary><p>Это сайт, который устанавливается на телефон как обычное приложение: иконка на экране, запуск в одно касание, push-уведомления и работа без интернета. Ставится прямо из браузера на iPhone и Android, без App Store и Google Play, поэтому не нужно платить магазину и ждать проверки.</p></details>
+      <details class="hz-q" data-hz style="--d:1"><summary><h3>Что такое мини-приложение в Telegram?</h3><span class="hz-q-i" aria-hidden="true"></span></summary><p>Это приложение, которое открывается внутри Telegram по кнопке в боте. Клиенту ничего не нужно скачивать: каталог, цены, запись и оплата работают прямо в мессенджере. Подходит бизнесу, чьи клиенты и так пишут в Telegram.</p></details>
+      <details class="hz-q" data-hz style="--d:2"><summary><h3>Сколько стоит приложение?</h3><span class="hz-q-i" aria-hidden="true"></span></summary><p>Мини-приложение в Telegram — визитка от 45 000 ₽, с каталогом, автообновлением с сайта и двумя языками от 90 000 ₽. Система заявок с PWA-админкой — от 20 000 ₽ отдельно или +25 000 ₽ при заказе сайта. Рабочие приложения под задачу (CRM, онлайн-запись, журнал) считаются по брифу.</p></details>
+      <details class="hz-q" data-hz style="--d:3"><summary><h3>Сколько времени занимает разработка?</h3><span class="hz-q-i" aria-hidden="true"></span></summary><p>Мини-приложение-визитка в Telegram и система заявок — около 1–2 недель. Приложение под конкретную задачу с расписанием, абонементами или статистикой — от 2–4 недель, в зависимости от объёма.</p></details>
+      <details class="hz-q" data-hz style="--d:3"><summary><h3>Нужен ли сайт, чтобы сделать приложение?</h3><span class="hz-q-i" aria-hidden="true"></span></summary><p>Нет. Мини-приложение в Telegram и PWA можно заказать отдельно. Но вместе с сайтом они сильнее: сайт приводит клиентов из Яндекса и Google, а приложение принимает заявки и помогает с ними работать.</p></details>
+      <details class="hz-q" data-hz style="--d:3"><summary><h3>Где хранятся данные клиентов?</h3><span class="hz-q-i" aria-hidden="true"></span></summary><p>В вашем аккаунте Яндекс Облака на серверах в России, с учётом 152-ФЗ. Небольшому бизнесу обычно хватает бесплатных лимитов, поэтому за сервер платить не нужно. Доступ к заявкам только после входа.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="hz-final" aria-labelledby="hz-final-t">
+  <div class="hz-final-bg" aria-hidden="true"><img src="images/hero-architecture.webp" alt="" width="1200" height="1800" loading="lazy" decoding="async"></div>
+  <div class="hz-wrap hz-final-in">
+    <p class="hz-label" data-hz><span>05</span>Следующее приложение — ваше</p>
+    <h2 class="hz-final-t" id="hz-final-t"><span class="hz-l1" data-hz>Расскажите,</span><span class="hz-l2" data-hz>о вашей <em>задаче.</em></span></h2>
+    <div class="hz-final-row" data-hz style="--d:2">
+      <p class="hz-lede">Опишите, как сейчас идут заявки и запись, — предложу формат приложения и сроки за пару сообщений.</p>
+      <div class="hz-final-cta">
+        <a class="hx-btn" href="contacts.html"><span>Обсудить приложение</span><span class="hx-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="hx-ghost" href="https://t.me/avanzato" target="_blank" rel="noopener"><i aria-hidden="true"></i>Telegram ↗</a>
+        <a class="hz-more" href="portfolio.html">Кейсы сайтов <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="hz-wrap hz-foot">
+    <footer class="footer" role="contentinfo">
+      <nav>
+        <a href="legal-privacy.html">Политика конфиденциальности</a>
+      </nav>
+      <span>© <span class="js-year">2026</span> · Антон Аванзато</span>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<script src="scripts/site.js?v=20261202d"></script>
+<script src="scripts/champagne.js?v=20261203c" defer></script>
+<script src="scripts/apps.js?v=20261203a" defer></script>
+</body>
+</html>

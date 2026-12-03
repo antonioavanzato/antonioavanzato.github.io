@@ -676,3 +676,15 @@ body .case-body strong { background: linear-gradient(transparent 64%, rgba(232,2
 @media (min-width: 901px) and (max-width: 1279px) {
   body .case-hero .wrap { grid-template-areas: "back back" "eb eb" "h1 h1" "lede facts" "teaser teaser" "shot shot"; }
 }
+
+/* ссылка «Все приложения» над «Другими разборами» в кейсах с приложениями */
+.case-apps-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k arr" "t arr"; gap: 8px 24px; align-items: center; margin: 0 0 clamp(48px, 6vw, 80px);
+  padding: clamp(22px, 2.4vw, 32px) clamp(22px, 2.6vw, 36px); border-radius: 26px; border: 1px solid rgba(255,255,255,.1); text-decoration: none; color: #fff; font-family: var(--hx-font);
+  background: linear-gradient(160deg, rgba(40,38,36,.55), rgba(14,13,12,.65)); transition: border-color .5s; }
+.case-apps-link:hover { border-color: rgba(232,214,176,.4); }
+.case-apps-k { grid-area: k; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--hx-acc); }
+.case-apps-t { grid-area: t; font-weight: 600; font-size: clamp(20px, 2vw, 28px); letter-spacing: -.03em; line-height: 1.2; }
+.case-apps-t em { font-style: normal; color: rgba(255,255,255,.55); font-weight: 400; }
+.case-apps-arr { grid-area: arr; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--hx-acc); color: #0b0b0c; transition: transform .6s var(--hx-ease); }
+.case-apps-link:hover .case-apps-arr { transform: rotate(45deg); }
+@media (max-width: 760px) { .case-apps-t { font-size: 19px; } .case-apps-k { font-size: 11px; letter-spacing: .14em; } .case-apps-arr { width: 44px; height: 44px; } }
