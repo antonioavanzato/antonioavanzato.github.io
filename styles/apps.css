@@ -141,3 +141,15 @@
   .ap-card.is-show { animation: none; }
   .ap-card.is-auto .ap-dot.is-on::after { animation: none; transform: scaleX(1); }
 }
+
+/* телефон: лёгкое появление без размытия — большие карточки с картинками не перерисовываются каждый кадр */
+@media (max-width: 1100px), (hover: none) {
+  .ap-hero [data-hz], .ap-kinds [data-hz], .ap-show [data-hz], .ap-price [data-hz] { filter: none !important; transform: translateY(18px); transition: opacity .7s var(--hx-out), transform .8s var(--hx-out); transition-delay: 0s; }
+  .ap-hero [data-hz].is-in, .ap-kinds [data-hz].is-in, .ap-show [data-hz].is-in, .ap-price [data-hz].is-in { transform: none; }
+  .ap-card { contain: layout paint; }
+  .ap-shot { transform: none; transition: opacity .6s ease; }
+  .ap-dots { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(11,11,12,.72); }
+  .ap-switch { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ap-hero::before { display: none; }
+  .ap-card.is-show { animation-duration: .5s; }
+}
