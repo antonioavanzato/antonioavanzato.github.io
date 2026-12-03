@@ -67,3 +67,19 @@
     });
   });
 })();
+
+/* блоки 01 и 03: заголовок и карточки проявляются одной волной, как только блок вошёл в экран,
+   а не по одному, когда каждая высокая карточка дойдёт до своей точки (на телефоне это выглядело рвано) */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  [].forEach.call(document.querySelectorAll('.ap-kinds, .ap-price'), function (sec) {
+    var els = [].slice.call(sec.querySelectorAll('[data-hz]'));
+    els.forEach(function (el, i) { el.style.setProperty('--d', i); });
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      requestAnimationFrame(function () { els.forEach(function (el) { el.classList.add('is-in'); }); });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    io.observe(sec.querySelector('.hz-label') || sec);
+  });
+})();
