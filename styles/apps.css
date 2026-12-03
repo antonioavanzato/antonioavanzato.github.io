@@ -154,9 +154,19 @@
   .ap-card.is-show { animation-duration: .5s; }
 }
 
-/* блок 01 на телефоне: без анимации появления — большой заголовок и две высокие карточки
-   на iOS перерастрируются при сдвиге и дают рывок; показываем сразу */
+/* телефон: анимация только на видеокарте — слой готовится заранее (will-change), двигаются
+   opacity и translate3d, без размытия и перерисовки; карточки с непрозрачным фоном */
 @media (max-width: 1100px), (hover: none) {
-  .ap-kinds [data-hz] { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
-  .ap-kind { transition: none; background: #151413; }
+  .ap-hero [data-hz], .ap-kinds [data-hz], .ap-show [data-hz], .ap-price [data-hz] {
+    opacity: 0; transform: translate3d(0, 24px, 0); filter: none !important;
+    will-change: opacity, transform; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    transition: opacity .9s cubic-bezier(.22,.61,.36,1), transform 1s cubic-bezier(.22,.61,.36,1);
+    transition-delay: calc(var(--d, 0) * 90ms);
+  }
+  .ap-hero [data-hz].is-in, .ap-kinds [data-hz].is-in, .ap-show [data-hz].is-in, .ap-price [data-hz].is-in { opacity: 1; transform: translate3d(0, 0, 0); }
+  .ap-kind, .ap-p { background: #151413; transition: none; }
+  .ap-card { background: #131211; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-hero [data-hz], .ap-kinds [data-hz], .ap-show [data-hz], .ap-price [data-hz] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
