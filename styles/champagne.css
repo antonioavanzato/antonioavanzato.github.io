@@ -410,9 +410,13 @@ body .hz-foot .footer { margin: 0; padding: 0; border: 0; display: flex; justify
 .hx-burger i { position: absolute; left: 11px; right: 11px; height: 1.5px; border-radius: 2px; background: #0b0b0c; transition: transform .7s var(--hx-ease), top .7s var(--hx-ease); }
 .hx-burger i:first-child { top: 14px; }
 .hx-burger i:last-child { top: 20.5px; transform: scaleX(.6); transform-origin: right; }
-.hx-menu-btn:hover { border-color: rgba(232,214,176,.4); }
-.hx-menu-btn:hover .hx-burger { box-shadow: 0 0 0 5px rgba(232,214,176,.12); }
-.hx-menu-btn:hover .hx-burger i:last-child { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  .hx-menu-btn:hover { border-color: rgba(232,214,176,.4); }
+  .hx-menu-btn:hover .hx-burger { box-shadow: 0 0 0 5px rgba(232,214,176,.12); }
+  .hx-menu-btn:hover .hx-burger i:last-child { transform: scaleX(1); }
+}
+.hx-menu-btn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+body.hx-open .hx-burger { box-shadow: none; }
 .hx-menu-btn:focus-visible { outline: 2px solid var(--hx-acc); outline-offset: 3px; }
 body.hx-open .hx-menu-btn { padding: 0 6px; gap: 0; border-color: transparent; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 body.hx-open .hx-menu-label { max-width: 0; opacity: 0; }
