@@ -129,3 +129,33 @@ body .block.pl-block { padding-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .pl-name, .pl-arrow, .pl-link::after, .pl-preview, .pl-preview-in img { transition: none; }
 }
+
+/* ---------- ссылка на живой сайт в строке (отдельная ссылка рядом с переходом в кейс) ---------- */
+.pl-row { position: relative; }
+.pl-site {
+  position: absolute; top: 50%; right: 60px; transform: translateY(-50%); z-index: 2;
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 12px; max-width: 200px;
+  border-radius: 999px; border: 1px solid rgba(232,214,176,.28); background: rgba(20,19,18,.82);
+  color: rgba(255,255,255,.8); font: 400 13px/1 var(--hx-font, var(--font-sans)); text-decoration: none; white-space: nowrap;
+  transition: color .3s, border-color .3s, background .3s;
+}
+.pl-site svg { flex: 0 0 auto; color: var(--hx-acc, #e8d6b0); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.pl-site-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: #7fd99a; box-shadow: 0 0 8px rgba(127,217,154,.6); }
+.pl-site:hover { color: #fff; border-color: var(--hx-acc, #e8d6b0); }
+.pl-site:hover svg { transform: translate(2px, -2px); }
+.pl-site:focus-visible { outline: 2px solid var(--hx-acc, #e8d6b0); outline-offset: 2px; }
+/* место под ссылку: вместо подписи направления (она есть в фильтре) */
+.pl-link { grid-template-columns: 56px minmax(0, 1fr) minmax(0, 300px) 200px 40px; }
+.pl-cat { visibility: hidden; }
+
+@media (max-width: 1100px) {
+  .pl-link { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 200px) 190px 40px; }
+  .pl-cat { display: block; }
+  .pl-site { max-width: 180px; }
+}
+@media (hover: none), (max-width: 760px) {
+  .pl-link { grid-template-columns: 1fr auto; padding-bottom: 72px; }
+  .pl-cat { display: none; }
+  .pl-site { top: auto; bottom: 24px; left: 0; right: auto; transform: none; max-width: calc(100% - 56px); height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .pl-site, .pl-site svg { transition: none; } }
