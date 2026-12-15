@@ -241,12 +241,12 @@
     '<div class="cookie-text">' +
       '<span class="cookie-eyebrow">Файлы cookie</span>' +
       '<p class="cookie-title">Немного заботы <em>о качестве.</em></p>' +
-      '<p>Счётчик посещений помогает делать сайт удобнее. Он включится, только если вы нажмёте «Принять». ' +
+      '<p>Сайт использует cookie и Яндекс Метрику, чтобы считать посещения. Метрика включится, только если вы нажмёте «Принять». ' +
       'Подробнее — в <a class="cookie-link" href="legal-privacy.html">политике конфиденциальности</a>.</p>' +
     '</div>' +
     '<div class="cookie-actions">' +
+      '<button type="button" class="btn cookie-no" data-consent="0">Отклонить</button>' +
       '<button type="button" class="btn btn-primary" data-consent="1">Принять</button>' +
-      '<button type="button" class="cookie-more" data-consent="0">Отклонить</button>' +
     '</div>';
   // '1' — согласие (счётчики грузятся), '0' — отказ (баннер больше не показываем)
   Array.prototype.forEach.call(note.querySelectorAll('[data-consent]'), function (b) {
