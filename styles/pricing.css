@@ -154,6 +154,8 @@ fieldset.pc-step legend + * { clear: both; }
 .pc-total b { font: 700 clamp(32px, 3vw, 42px)/1 var(--font-display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: #fff; }
 .pc-go.btn { width: 100%; justify-content: center; background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
 .pc-go.btn:hover { background: #fff !important; color: var(--ink) !important; border-color: #fff !important; }
+.pc-mail { align-self: center; display: block; width: fit-content; margin: 12px auto 0; font-size: 14px; color: rgba(244,241,234,.8); text-decoration: none; border-bottom: 1px solid rgba(244,241,234,.25); }
+.pc-mail:hover { color: #fff; border-color: #fff; }
 .pc-sum .pc-note { margin-top: 14px; color: rgba(244,241,234,.55); font-size: 12.5px; }
 .pc-photo { display: inline-block; margin-top: 12px; font-size: 13px; color: rgba(244,241,234,.8); text-decoration: none; border-bottom: 1px solid rgba(244,241,234,.25); }
 .pc-photo:hover { color: #fff; border-color: #fff; }
