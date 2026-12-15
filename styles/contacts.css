@@ -1,6 +1,6 @@
 /* ============================================================
    AVANZATO — Контакты
-   Заголовок, статус, время в Казани и две крупные строки связи.
+   Заголовок, статус, время в Казани и две кнопки связи.
    Формы нет: сайт не запрашивает имя, телефон и ник.
    ============================================================ */
 html body[data-page="contacts"] .c-wrap { padding-top: clamp(120px, 15vw, 170px); }
@@ -20,27 +20,44 @@ html body[data-page="contacts"] .c-left .lede { margin-top: 26px; max-width: 440
 .ct-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-3); }
 .ct-clock { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-/* строки связи */
-.ct-list { margin-top: clamp(48px, 7vw, 96px); border-top: 1px solid rgba(255,255,255,.22); }
-.ct-row {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 18px clamp(18px, 3vw, 48px);
-  padding: clamp(24px, 3vw, 44px) 0; border-bottom: 1px solid rgba(255,255,255,.12); color: var(--ink); text-decoration: none;
-  transition: color .4s, padding .6s cubic-bezier(.22,1,.36,1), border-color .4s;
+/* кнопки связи */
+.ct-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: clamp(34px, 4vw, 52px); max-width: 560px; }
+.ct-btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  padding: 18px 18px 18px 16px; border-radius: 18px; border: 1px solid var(--hairline);
+  color: var(--ink); text-decoration: none; background: var(--bg);
+  transition: border-color .3s, color .3s, transform .4s cubic-bezier(.2,.7,.2,1);
 }
-.ct-row-t { font: 700 clamp(48px, 8.4vw, 132px)/1 var(--font-display); letter-spacing: -.055em; }
-.ct-row-n { font-size: 15px; color: var(--ink-2); }
-.ct-row-arr { width: clamp(30px, 4vw, 60px); height: auto; transition: transform .6s cubic-bezier(.22,1,.36,1); }
-.ct-row:focus-visible { outline: 2px solid var(--hx-acc); outline-offset: 4px; }
-@media (hover: hover) {
-  .ct-row:hover { color: var(--hx-acc); padding-left: 20px; border-color: var(--hx-acc); }
-  .ct-row:hover .ct-row-arr { transform: translate(5px, -5px); }
+.ct-btn::before {
+  /* точки заливают кнопку при наведении — перекличка с панелью справа */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(circle, rgba(232, 214, 176,.32) 1.4px, transparent 1.9px) 0 0 / 9px 9px;
+  clip-path: circle(0% at 30px 50%); transition: clip-path .7s cubic-bezier(.2,.7,.2,1);
 }
-.ct-loc { margin: 26px 0 clamp(40px, 6vw, 80px); font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+.ct-btn-ic {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px;
+  background: var(--surface); color: var(--ink); transition: background .3s, color .3s, transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.ct-btn-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ct-btn-t b { font: 700 18px/1.1 var(--font-display); letter-spacing: -.02em; }
+.ct-btn-t i { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+.ct-btn-arr { color: var(--ink-3); transition: transform .4s cubic-bezier(.2,.7,.2,1), color .3s; }
+/* Telegram — главная, тёмная */
+.ct-btn-tg { background: var(--ink); color: #fff; border-color: var(--ink); }
+.ct-btn-tg .ct-btn-ic { background: var(--accent); color: #fff; }
+.ct-btn-tg .ct-btn-t i { color: rgba(255,255,255,.55); }
+.ct-btn-tg .ct-btn-arr { color: rgba(255,255,255,.5); }
+.ct-btn-tg::before { background-image: radial-gradient(circle, rgba(255,255,255,.18) 1.4px, transparent 1.9px); }
+.ct-btn:hover { transform: translateY(-2px); border-color: rgba(10,10,10,.3); }
+.ct-btn:hover::before { clip-path: circle(150% at 30px 50%); }
+.ct-btn:hover .ct-btn-ic { transform: rotate(-8deg) scale(1.05); }
+.ct-btn:hover .ct-btn-arr { transform: translate(3px, -3px); color: var(--accent); }
+.ct-btn:not(.ct-btn-tg):hover .ct-btn-ic { background: var(--ink); color: #fff; }
+.ct-btn-tg:hover .ct-btn-arr { color: #fff; }
+.ct-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ct-loc { margin: 20px 0 0; font-size: 13.5px; color: var(--ink-2); }
 .ct-loc a { color: var(--hx-acc); }
 
-@media (max-width: 640px) {
-  .ct-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; }
-  .ct-row-n { grid-column: 1; grid-row: 2; }
-  .ct-row-arr { grid-column: 2; grid-row: 1 / span 2; }
-}
-@media (prefers-reduced-motion: reduce) { .ct-live::after { animation: none; } .ct-row, .ct-row-arr { transition: none; } }
+@media (max-width: 560px) { .ct-btns { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ct-live::after { animation: none; } .ct-btn, .ct-btn::before, .ct-btn-ic, .ct-btn-arr { transition: none; } }
