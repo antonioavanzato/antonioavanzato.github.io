@@ -2,27 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.ru wss://mc.yandex.com; frame-src https://mc.yandex.ru https://mc.yandex.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script>/* встречная шторка: если пришли по внутренней ссылке, страница проявляется из фона, без вспышки */
 document.documentElement.classList.add('js');try{if(sessionStorage.getItem('nav-veil')){document.documentElement.classList.add('arriving');sessionStorage.removeItem('nav-veil')}}catch(e){}</script>
-<!-- Аналитика (Яндекс.Метрика): грузится только после нажатия «Принять» в уведомлении о cookie -->
-<script>
-window.ym=window.ym||function(){(ym.a=ym.a||[]).push(arguments)};ym.l=1*new Date();
-ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
-(function(){
-  var done=false;
-  function go(){
-    if(done)return;done=true;
-    var e=document.createElement('script');e.async=true;e.src='https://mc.yandex.ru/metrika/tag.js';document.head.appendChild(e);
-  }
-  window.avConsentGranted=go; // вызывает scripts/site.js по кнопке «Принять»
-  var c=null;try{c=localStorage.getItem('cookie-notice-ack')}catch(e){}
-  if(c==='1'){
-    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go,{once:true});
-    else go();
-  }
-})();
-</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Сайт для центра реабилитации — кейс Medical Fitness</title>
@@ -500,7 +482,7 @@ ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
 
 </main>
 
-<script src="scripts/site.js?v=20261215c"></script>
+<script src="scripts/site.js?v=20261226a"></script>
 <script src="scripts/champagne.js?v=20261211b" defer></script>
 <script src="scripts/case.js?v=20261201g" defer></script>
 </body>

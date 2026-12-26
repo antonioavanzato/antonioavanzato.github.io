@@ -2,40 +2,21 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.ru wss://mc.yandex.com; frame-src https://mc.yandex.ru https://mc.yandex.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script>/* встречная шторка: если пришли по внутренней ссылке, страница проявляется из фона, без вспышки */
 document.documentElement.classList.add('js');try{if(sessionStorage.getItem('nav-veil')){document.documentElement.classList.add('arriving');sessionStorage.removeItem('nav-veil')}}catch(e){}</script>
-<!-- Google Analytics: грузится после load или первого действия, чтобы не тормозить отрисовку -->
-<!-- Аналитика (Яндекс.Метрика): грузится только после нажатия «Принять» в уведомлении о cookie -->
-<script>
-window.ym=window.ym||function(){(ym.a=ym.a||[]).push(arguments)};ym.l=1*new Date();
-ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
-(function(){
-  var done=false;
-  function go(){
-    if(done)return;done=true;
-    var e=document.createElement('script');e.async=true;e.src='https://mc.yandex.ru/metrika/tag.js';document.head.appendChild(e);
-  }
-  window.avConsentGranted=go; // вызывает scripts/site.js по кнопке «Принять»
-  var c=null;try{c=localStorage.getItem('cookie-notice-ack')}catch(e){}
-  if(c==='1'){
-    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go,{once:true});
-    else go();
-  }
-})();
-</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Политика обработки персональных данных — Антон Аванзато</title>
 <meta name="author" content="Антон Аванзато">
-<meta name="description" content="Политика обработки персональных данных сайта AVANZATO: какие данные собираются через формы заявок и аналитику, зачем, как хранятся и как их удалить.">
+<meta name="description" content="Политика обработки персональных данных сайта AVANZATO: какие данные обрабатываются, зачем, как хранятся и как их удалить. Форм и счётчиков посещаемости на сайте нет.">
 <link rel="canonical" href="https://antonioavanzato.github.io/legal-privacy.html">
 <meta name="robots" content="noindex, follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="AVANZATO">
 <meta property="og:title" content="Политика обработки персональных данных — AVANZATO">
-<meta property="og:description" content="Какие персональные данные собирает сайт AVANZATO через формы заявок и аналитику, зачем и как их можно удалить.">
+<meta property="og:description" content="Какие персональные данные обрабатывает AVANZATO, зачем и как их можно удалить. Форм и счётчиков посещаемости на сайте нет.">
 <meta property="og:url" content="https://antonioavanzato.github.io/legal-privacy.html">
 <meta property="og:image" content="https://antonioavanzato.github.io/images/og-cover-2026c.jpg">
 <meta property="og:image:width" content="1200">
@@ -112,15 +93,14 @@ ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
       <p><b>Уничтожение персональных данных</b> — любые действия, в результате которых персональные данные уничтожаются безвозвратно с невозможностью дальнейшего восстановления содержания персональных данных в информационной системе персональных данных и (или) в результате которых уничтожаются материальные носители персональных данных.</p>
 
       <h2>3. Предмет Политики</h2>
-      <p>3.1. Политика действует в отношении данных, которые Пользователь сам сообщает Оператору в переписке, и данных, которые собираются при посещении Сайта в порядке раздела 7.</p>
+      <p>3.1. Политика действует в отношении данных, которые Пользователь сам сообщает Оператору в переписке, и данных, которые передаются при посещении Сайта в порядке раздела 7.</p>
       <p>3.2. Кнопки «Telegram» и «Почта», а также калькулятор стоимости открывают чат или письмо с подготовленным текстом. Сайт этот текст не отправляет и не сохраняет: сообщение отправляет сам Пользователь.</p>
       <p>3.3. Персональные данные предоставляются Пользователем добровольно в переписке с Оператором в Telegram или по электронной почте. Пользователь сам решает, какие сведения сообщить.</p>
       <p>3.4. В рамках настоящей Политики могут обрабатываться:</p>
       <ul>
         <li>имя, имя пользователя в Telegram или адрес электронной почты, с которых Пользователь написал Оператору;</li>
         <li>сведения, которые Пользователь сообщил в переписке;</li>
-        <li>IP-адрес, сведения о браузере, устройстве и действиях на Сайте;</li>
-        <li>cookie-файлы.</li>
+        <li>технические данные соединения при открытии страниц, включая IP-адрес и сведения о браузере (пункт 7.4).</li>
       </ul>
       <p>Вышеперечисленные данные далее по тексту Политики объединены общим понятием Персональные данные.</p>
 
@@ -182,20 +162,10 @@ ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
       </ul>
 
       <h2>7. Cookie-файлы</h2>
-      <p>7.1. На Сайте собираются следующие cookie-файлы:</p>
-      <ul>
-        <li>7.1.1. Технические cookie-файлы — сбор данных файлов нельзя запретить при посещении, так как они необходимы для правильной работы и предоставления полного функционала Сайта.</li>
-        <li>7.1.2. Аналитические cookie-файлы — собираются через средства веб-аналитики с целью общего анализа использования Сайта и получения данных о действиях Пользователей на Сайте для улучшения его функционала.</li>
-      </ul>
-      <p>7.2. Цели сбора cookie-файлов:</p>
-      <ul>
-        <li>аутентификации Пользователей Сайта;</li>
-        <li>в качестве элемента мер безопасности, используемых для защиты учетных записей пользователей, включая предотвращение мошеннического использования учетных данных для входа, а также для защиты Сайта в целом;</li>
-        <li>в целях аналитики данных.</li>
-      </ul>
-      <p>7.3. Если Пользователь не хочет, чтобы cookie-файлы сохранялись на его устройстве, то отключить эту опцию можно в настройках браузера. Сохраненные cookie-файлы также можно удалить в любое время в системных настройках браузера. Пользователь может изменить настройки браузера, чтобы принимать или отклонять по умолчанию все cookie-файлы либо cookie-файлы с Сайта. Отключив cookie-файлы, Пользователь не сможет пользоваться некоторыми функциями и инструментами Сайта.</p>
-      <p>7.4. Для веб-аналитики на Сайте используется Яндекс Метрика (ООО «ЯНДЕКС»), включая технологию «Вебвизор», которая записывает действия Пользователя на страницах Сайта (перемещения и клики мыши, прокрутку, взаимодействие с элементами страницы). Метрика подключается только после нажатия кнопки «Принять» в уведомлении о cookie-файлах. Чтобы отказаться, нажмите «Отклонить»; чтобы изменить выбор, очистите данные Сайта в браузере, и уведомление появится снова. Google Analytics на Сайте не используется.</p>
-      <p>7.5. Сайт размещён на сервисе GitHub Pages (GitHub, Inc., США), который при открытии страниц получает технические данные соединения, включая IP-адрес. Сообщения в Telegram и по электронной почте обрабатываются этими сервисами по их собственным правилам.</p>
+      <p>7.1. Сайт не устанавливает cookie-файлы.</p>
+      <p>7.2. Счётчики посещаемости и сервисы веб-аналитики, включая Яндекс Метрику и Google Analytics, на Сайте не используются.</p>
+      <p>7.3. Cookie-файлы, сохранённые при прошлых посещениях Сайта, можно удалить в настройках браузера.</p>
+      <p>7.4. Сайт размещён на сервисе GitHub Pages (GitHub, Inc., США), который при открытии страниц получает технические данные соединения, включая IP-адрес. Сообщения в Telegram и по электронной почте обрабатываются этими сервисами по их собственным правилам.</p>
 
       <h2>8. Разрешение споров</h2>
       <p>8.1. До обращения в суд с иском по спорам, возникающим из отношений между Пользователем Сайта и Оператором, обязательным является предъявление претензии (письменного предложения о добровольном урегулировании спора).</p>
@@ -227,7 +197,7 @@ ym(110095373,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webv
 </section>
 
 
-<script src="scripts/site.js?v=20261215c"></script>
+<script src="scripts/site.js?v=20261226a"></script>
 <script src="scripts/champagne.js?v=20261211b" defer></script>
 </body>
 </html>
