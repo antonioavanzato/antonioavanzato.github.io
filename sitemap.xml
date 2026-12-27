@@ -130,6 +130,22 @@
     <image:image><image:loc>https://antonioavanzato.github.io/images/opora-quiz.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://antonioavanzato.github.io/case-karina-grishay.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://antonioavanzato.github.io/images/karina.webp</image:loc></image:image>
+    <image:image><image:loc>https://antonioavanzato.github.io/images/karina-about.webp</image:loc></image:image>
+    <image:image><image:loc>https://antonioavanzato.github.io/images/karina-menu.webp</image:loc></image:image>
+    <image:image><image:loc>https://antonioavanzato.github.io/images/karina-cases.webp</image:loc></image:image>
+    <image:image><image:loc>https://antonioavanzato.github.io/images/karina-strategy.webp</image:loc></image:image>
+    <image:image><image:loc>https://antonioavanzato.github.io/images/karina-price.webp</image:loc></image:image>
+    <image:image><image:loc>https://antonioavanzato.github.io/images/karina-marketers.webp</image:loc></image:image>
+    <image:image><image:loc>https://antonioavanzato.github.io/images/karina-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>https://antonioavanzato.github.io/images/karina-mobile-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://antonioavanzato.github.io/images/karina-contacts.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://antonioavanzato.github.io/apps.html</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>

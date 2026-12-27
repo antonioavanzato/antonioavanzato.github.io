@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script>/* встречная шторка: если пришли по внутренней ссылке, страница проявляется из фона, без вспышки */
+document.documentElement.classList.add('js');try{if(sessionStorage.getItem('nav-veil')){document.documentElement.classList.add('arriving');sessionStorage.removeItem('nav-veil')}}catch(e){}</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Сайт для маркетолога в Казани — кейс Карины Гришай</title>
+<meta name="author" content="Антон Аванзато">
+<meta name="description" content="Разработка многостраничного сайта для маркетолога под ключ: палитра с фотосессий, 7 страниц-кейсов, прайс, мобильная версия и SEO под Яндекс и Google.">
+<link rel="canonical" href="https://antonioavanzato.github.io/case-karina-grishay.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="AVANZATO">
+<meta property="og:title" content="Сайт для маркетолога в Казани — кейс Карины Гришай">
+<meta property="og:description" content="Разработка многостраничного сайта для маркетолога под ключ: палитра с фотосессий, 7 страниц-кейсов, прайс, мобильная версия и SEO под Яндекс и Google.">
+<meta property="og:url" content="https://antonioavanzato.github.io/case-karina-grishay.html">
+<meta property="og:image" content="https://antonioavanzato.github.io/images/karina.webp">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1035">
+<meta property="og:image:alt" content="Сайт маркетолога Карины Гришай: портрет в белой рубашке на сине-сером фоне и заголовок «Стратегия и рост сильных брендов»">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Сайт для маркетолога в Казани — кейс Карины Гришай">
+<meta name="twitter:description" content="Разработка многостраничного сайта для маркетолога под ключ: палитра с фотосессий, 7 страниц-кейсов, прайс, мобильная версия и SEO под Яндекс и Google.">
+<meta name="twitter:image" content="https://antonioavanzato.github.io/images/karina.webp">
+<meta name="twitter:image:alt" content="Сайт маркетолога Карины Гришай: портрет в белой рубашке на сине-сером фоне и заголовок «Стратегия и рост сильных брендов»">
+<link rel="preload" as="font" type="font/woff2" href="fonts/onest-700-cyrillic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/onest-400-cyrillic.woff2" crossorigin>
+<link rel="stylesheet" href="styles/fonts.css?v=20260813a">
+<meta name="yandex-verification" content="699203dd35feea7b">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=4">
+<link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=4">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png?v=4">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=4">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Avanzato">
+<link rel="stylesheet" href="styles/main.css?v=20261202d">
+<link rel="stylesheet" href="styles/theme.css?v=20261202d">
+<link rel="stylesheet" href="styles/case.css?v=20261110c">
+<link rel="stylesheet" href="styles/champagne.css?v=20261215c">
+<style>
+.kg-pal{list-style:none;margin:26px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.kg-pal li{border-radius:16px;overflow:hidden;background:var(--surface,#fff);box-shadow:inset 0 0 0 1px var(--hairline,rgba(0,0,0,.08));display:flex;flex-direction:column;padding:0 0 14px}
+.kg-pal i{height:76px;margin-bottom:12px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.06)}
+.kg-pal b{padding:0 14px;font-size:15px;line-height:1.25}
+.kg-pal code{padding:3px 14px 0;font-size:12.5px;color:var(--ink-2);font-family:ui-monospace,Menlo,monospace}
+.kg-pal span{padding:6px 14px 0;font-size:13px;line-height:1.4;color:var(--ink-3,#777)}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://antonioavanzato.github.io/case-karina-grishay.html#article",
+      "headline": "Сайт для маркетолога в Казани — кейс Карины Гришай",
+      "description": "Разбор проекта: многостраничный сайт маркетолога Карины Гришай (Казань, Москва) на wfolio с собственным кодом. Палитра с авторских фотосессий, семь страниц-кейсов, прайс, раздел для маркетологов, мобильная версия, SEO и Schema.org.",
+      "inLanguage": "ru-RU",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "url": "https://antonioavanzato.github.io/case-karina-grishay.html",
+      "mainEntity": {
+        "@id": "https://antonioavanzato.github.io/case-karina-grishay.html#project"
+      },
+      "image": [
+        "https://antonioavanzato.github.io/images/karina.webp",
+        "https://antonioavanzato.github.io/images/karina-about.webp",
+        "https://antonioavanzato.github.io/images/karina-menu.webp",
+        "https://antonioavanzato.github.io/images/karina-cases.webp",
+        "https://antonioavanzato.github.io/images/karina-strategy.webp",
+        "https://antonioavanzato.github.io/images/karina-price.webp",
+        "https://antonioavanzato.github.io/images/karina-marketers.webp",
+        "https://antonioavanzato.github.io/images/karina-mobile.webp",
+        "https://antonioavanzato.github.io/images/karina-mobile-2.webp",
+        "https://antonioavanzato.github.io/images/karina-contacts.webp"
+      ],
+      "author": {
+        "@id": "https://antonioavanzato.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://antonioavanzato.github.io/#business",
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Россия"
+          },
+          {
+            "@type": "Place",
+            "name": "Весь мир — работа удалённо"
+          }
+        ]
+      },
+      "about": {
+        "@type": "Service",
+        "name": "Разработка сайта для маркетолога",
+        "provider": {
+          "@id": "https://antonioavanzato.github.io/#business",
+          "areaServed": [
+            {
+              "@type": "Country",
+              "name": "Россия"
+            },
+            {
+              "@type": "Place",
+              "name": "Весь мир — работа удалённо"
+            }
+          ]
+        }
+      },
+      "mentions": {
+        "@type": "Person",
+        "@id": "https://karinagrishay.ru/#karina",
+        "name": "Карина Гришай",
+        "jobTitle": "Маркетолог и эксперт в продажах",
+        "url": "https://karinagrishay.ru/",
+        "workLocation": [
+          {
+            "@type": "City",
+            "name": "Казань"
+          },
+          {
+            "@type": "City",
+            "name": "Москва"
+          }
+        ]
+      },
+      "keywords": "сайт для маркетолога, сайт маркетолога, разработка сайтов Казань, создание сайтов под ключ, многостраничный сайт, сайт для эксперта, сайт-портфолио, сайт на wfolio, SEO сайта",
+      "isPartOf": {
+        "@id": "https://antonioavanzato.github.io/#website"
+      },
+      "mainEntityOfPage": "https://antonioavanzato.github.io/case-karina-grishay.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://antonioavanzato.github.io/case-karina-grishay.html#project",
+      "name": "Сайт маркетолога Карины Гришай",
+      "description": "Многостраничный сайт маркетолога: главная, каталог кейсов и семь страниц проектов, прайс, раздел для коллег и контакты. Собственный код внутри wfolio, палитра с фотосессий, свои title и description у каждой страницы, разметка Person, FAQPage, CreativeWork, Service и Product.",
+      "url": "https://karinagrishay.ru",
+      "genre": "Веб-сайт",
+      "inLanguage": "ru-RU",
+      "creator": {
+        "@id": "https://antonioavanzato.github.io/#person"
+      },
+      "provider": {
+        "@id": "https://antonioavanzato.github.io/#business",
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Россия"
+          },
+          {
+            "@type": "Place",
+            "name": "Весь мир — работа удалённо"
+          }
+        ]
+      },
+      "subjectOf": {
+        "@id": "https://antonioavanzato.github.io/case-karina-grishay.html#article"
+      },
+      "image": "https://antonioavanzato.github.io/images/karina.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://antonioavanzato.github.io/#breadcrumb-case-karina-grishay",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://antonioavanzato.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Кейсы",
+          "item": "https://antonioavanzato.github.io/portfolio.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Карина Гришай",
+          "item": "https://antonioavanzato.github.io/case-karina-grishay.html"
+        }
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://antonioavanzato.github.io/#business",
+      "name": "AVANZATO — разработка сайтов",
+      "alternateName": "Антон Аванзато",
+      "url": "https://antonioavanzato.github.io/",
+      "image": "https://antonioavanzato.github.io/images/Cover.jpg",
+      "logo": "https://antonioavanzato.github.io/images/logo-avanzato.png",
+      "description": "Разработка лендингов и многостраничных сайтов под ключ: дизайн, вёрстка, SEO, логотип, наполнение контентом, Telegram-мини-приложения. Работаю удалённо по всей России и миру.",
+      "priceRange": "от 55 000 ₽",
+      "currenciesAccepted": "RUB",
+      "paymentAccepted": "Наличные, банковский перевод, перевод по реквизитам",
+      "slogan": "Сайты под ключ, которые работают, а не просто красивы",
+      "knowsLanguage": "ru",
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Россия"
+        },
+        {
+          "@type": "Place",
+          "name": "Весь мир — работа удалённо"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Казань",
+        "addressRegion": "Республика Татарстан",
+        "addressCountry": "RU"
+      },
+      "email": "antonioavanzato@gmail.com",
+      "founder": {
+        "@id": "https://antonioavanzato.github.io/#person"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "antonioavanzato@gmail.com",
+        "url": "https://t.me/avanzato",
+        "availableLanguage": "Russian",
+        "areaServed": "RU"
+      },
+      "sameAs": [
+        "https://t.me/avanzato",
+        "https://avanzato.ru"
+      ],
+      "knowsAbout": [
+        "Разработка сайтов",
+        "Лендинги",
+        "Веб-дизайн",
+        "SEO",
+        "PWA",
+        "Telegram Mini Apps",
+        "CRM для заявок",
+        "Онлайн-запись",
+        "Schema.org",
+        "Яндекс Облако"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://antonioavanzato.github.io/#person",
+      "name": "Антон Аванзато",
+      "alternateName": [
+        "Anton Avanzato",
+        "AVANZATO"
+      ],
+      "jobTitle": "Веб-разработчик, дизайнер",
+      "description": "Веб-разработчик и дизайнер из Казани: сайты под ключ, PWA-приложения и мини-приложения в Telegram, SEO под Яндекс, Google и ИИ-поиск.",
+      "url": "https://antonioavanzato.github.io/",
+      "image": "https://antonioavanzato.github.io/images/Cover.jpg",
+      "worksFor": {
+        "@id": "https://antonioavanzato.github.io/#business"
+      },
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Казань, Россия"
+      },
+      "knowsAbout": [
+        "Разработка сайтов",
+        "Лендинги",
+        "Веб-дизайн",
+        "SEO",
+        "PWA",
+        "Telegram Mini Apps",
+        "CRM для заявок",
+        "Онлайн-запись",
+        "Schema.org",
+        "Яндекс Облако"
+      ],
+      "knowsLanguage": "ru",
+      "sameAs": [
+        "https://t.me/avanzato",
+        "https://avanzato.ru"
+      ]
+    }
+  ]
+}
+</script>
+<script type="speculationrules">
+{"prerender":[{"source":"list","urls":["portfolio.html", "contacts.html"],"eagerness":"moderate"}]}
+</script>
+</head>
+<body data-page="portfolio">
+<main id="main">
+
+<header class="case-hero">
+  <div class="wrap">
+    <a class="case-back reveal" href="portfolio.html">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Все кейсы
+    </a>
+    <p class="eyebrow reveal" style="margin-top:18px">Кейс · маркетинг · многостраничный сайт</p>
+    <h1 class="display reveal" data-anim="mask" data-d="1">Стратегия,<br><em>которую видно.</em></h1>
+    <p class="case-lede reveal" data-d="2">
+      Карина Гришай — маркетолог из Казани, работает на себя: стратегии, аудит бизнеса
+      и маркетинг для брендов из fashion, beauty и интерьеров. Ей нужен был
+      многостраничный сайт, где есть место и ей самой, и её кейсам, и ценам.
+      Съёмка, дизайн, код и SEO — всё в одних руках.</p>
+    <a class="case-site reveal" data-d="2" href="https://karinagrishay.ru" target="_blank" rel="noopener noreferrer"><span class="case-site-dot" aria-hidden="true"></span><span class="case-site-l">Смотреть сайт</span><span class="case-site-u">karinagrishay.ru</span><span class="case-site-arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+
+    <dl class="case-facts reveal" data-d="3">
+      <div class="case-fact"><dt>Клиент</dt><dd>Карина Гришай</dd></div>
+      <div class="case-fact case-fact--site"><dt>Сайт</dt><dd><a href="https://karinagrishay.ru" target="_blank" rel="noopener noreferrer">karinagrishay.ru ↗</a></dd></div>
+      <div class="case-fact"><dt>Профиль</dt><dd>Маркетолог · Казань, Москва</dd></div>
+      <div class="case-fact"><dt>Задача</dt><dd>Многостраничный сайт с кейсами и SEO</dd></div>
+      <div class="case-fact"><dt>Платформа</dt><dd>wfolio + свой код</dd></div>
+    </dl>
+
+    <figure class="case-shot reveal" data-d="2">
+      <img src="images/karina.webp?v=1"
+           alt="Первый экран сайта маркетолога Карины Гришай: портрет в белой рубашке на сине-сером фоне и заголовок «Стратегия и рост сильных брендов»"
+           width="1600" height="1035" loading="eager" decoding="async" fetchpriority="high">
+      <figcaption>Первый экран: студийный фон портрета уходит в графит, и текст ложится прямо на кадр.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="block">
+  <div class="wrap">
+    <div class="case-block reveal">
+      <h2>Сначала <em>была съёмка</em></h2>
+      <div class="case-body">
+        <p>Карина пришла ко мне сначала как к фотографу: у нас было <strong>несколько фотосессий.</strong> Когда понадобился сайт, искать картинки не пришлось — портреты уже были, и снимал их я сам.</p>
+        <p>Маркетолога выбирают по мышлению и результатам, поэтому сайт должен быстро ответить на три вопроса: <strong>кто она, что уже сделала и сколько стоит работа.</strong> Одной страницы для этого мало — у каждого проекта своя история, задача и цифры.</p>
+
+      </div>
+    </div>
+
+    <figure class="case-shot reveal">
+      <img src="images/karina-about.webp?v=1"
+           alt="Блок «Обо мне» на сайте маркетолога: чёрно-белый портрет Карины Гришай и текст об опыте и подходе"
+           width="1600" height="1035" loading="lazy" decoding="async">
+      <figcaption>«Обо мне»: чёрно-белый кадр с нашей съёмки и рассказ от первого лица.</figcaption>
+    </figure>
+
+    <div class="case-block reveal">
+      <h2>Цвет <em>из фотографий</em></h2>
+      <div class="case-body">
+        <p>Палитру я взял <strong>из самих снимков:</strong> сине-серый студийный фон, графитовые тени, белая рубашка. Из этих оттенков собрал гамму и раскрыл её на весь сайт — от первых экранов до кнопок. Поэтому фото не спорят с интерфейсом, а продолжают его.</p>
+        <ul class="kg-pal" aria-label="Палитра сайта"><li><i style="background:#0C1014"></i><b>Графит</b><code>#0C1014</code><span>первые экраны и тёмные блоки</span></li><li><i style="background:#3D4B57"></i><b>Грозовой</b><code>#3D4B57</code><span>кнопки и карточки</span></li><li><i style="background:#56687A"></i><b>Студийный синий</b><code>#56687A</code><span>градиент карточек</span></li><li><i style="background:#A9BCC8"></i><b>Дымчатый</b><code>#A9BCC8</code><span>акцентные слова в заголовках</span></li><li><i style="background:#EEF1F3"></i><b>Туман</b><code>#EEF1F3</code><span>светлые разделы</span></li><li><i style="background:#FFFFFF"></i><b>Белый</b><code>#FFFFFF</code><span>фон и воздух</span></li></ul>
+        <p>Приём один на все разделы: портрет справа, слева он растворяется в графите, а ключевое слово заголовка подсвечено дымчатым. <strong>Страницы разные, почерк один.</strong></p>
+
+      </div>
+    </div>
+
+    <figure class="case-shot reveal">
+      <img src="images/karina-menu.webp?v=1"
+           alt="Открытое меню сайта Карины Гришай: панель из матового стекла с пятью разделами и кнопками почты, Telegram и Instagram"
+           width="1600" height="1035" loading="lazy" decoding="async">
+      <figcaption>Меню — матовое стекло поверх кадра: пять разделов и три способа связи.</figcaption>
+    </figure>
+
+    <div class="case-block reveal">
+      <h2>Структура: <em>12 страниц</em></h2>
+      <div class="case-body">
+        <p>Каждый раздел отвечает за свой вопрос, и с любой страницы можно сразу перейти к разговору о проекте.</p>
+        <ul class="case-list">
+          <li><strong>Главная</strong> — кто Карина, направления, три ключевых предложения и ответы на вопросы</li>
+          <li><strong>Кейсы</strong> — каталог с фильтром по нишам: fashion retail, beauty, interior design, личный бренд</li>
+          <li><strong>Семь страниц проектов</strong> — у каждого кейса свой адрес</li>
+          <li><strong>Прайс</strong> — семь услуг с ценами и этапы работы</li>
+          <li><strong>Для маркетологов</strong> — шаблон стратегии и WORK SYSTEM для коллег</li>
+          <li><strong>Контакты</strong> — Telegram, почта и Instagram</li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="case-shot reveal">
+      <img src="images/karina-cases.webp?v=1"
+           alt="Каталог кейсов на сайте маркетолога: фильтр по нишам и проекты Ginterio и Très с логотипами брендов"
+           width="1600" height="1035" loading="lazy" decoding="async">
+      <figcaption>Каталог кейсов: фильтр по нишам, логотип бренда и суть задачи.</figcaption>
+    </figure>
+
+    <div class="case-block reveal">
+      <h2>Кейсы — <em>главный аргумент</em></h2>
+      <div class="case-body">
+        <p>Все проекты собраны <strong>по одному сценарию:</strong> паспорт проекта, что было на старте, с какой задачей пришёл клиент, визуалы и результат. Прочитав один кейс, в остальных ориентируешься сразу.</p>
+        <p>В трёх кейсах — Ginterio, 8.26 и Динары Сулейменовой — есть и блок «Как выглядит моя стратегия» с фрагментами настоящих документов: клиент видит, <strong>что именно получит на руки.</strong> А для проекта под NDA есть своя страница, где имя бренда не раскрыто.</p>
+
+      </div>
+    </div>
+
+    <figure class="case-shot reveal">
+      <img src="images/karina-strategy.webp?v=1"
+           alt="Блок «Как выглядит моя стратегия» в кейсе Ginterio: четыре карточки с фрагментами маркетинговой стратегии"
+           width="1600" height="1035" loading="lazy" decoding="async">
+      <figcaption>Фрагменты стратегии прямо в кейсе: работа показана, а не описана.</figcaption>
+    </figure>
+
+    <div class="case-block reveal">
+      <h2>Прайс <em>без тумана</em></h2>
+      <div class="case-body">
+        <p>Цены открыты: <strong>семь услуг, у каждой описание и стоимость «от».</strong> Ниже — что даёт маркетинговая стратегия и шесть этапов работы, от документов до сопровождения.</p>
+        <p>Для коллег сделан отдельный раздел: шаблон маркетинговой стратегии и система WORK SYSTEM. У продуктов свои обложки в цветах сайта, а покупка идёт через Telegram.</p>
+
+      </div>
+    </div>
+
+    <figure class="case-shot reveal">
+      <img src="images/karina-price.webp?v=1"
+           alt="Страница «Прайс» на сайте маркетолога: список услуг с описаниями и ценами"
+           width="1600" height="1035" loading="lazy" decoding="async">
+      <figcaption>Прайс: услуга, что в неё входит и цена — в одной строке.</figcaption>
+    </figure>
+    <figure class="case-shot reveal">
+      <img src="images/karina-marketers.webp?v=1"
+           alt="Раздел «Для маркетологов»: система WORK SYSTEM с обложкой в фирменных цветах, составом и кнопкой покупки в Telegram"
+           width="1600" height="1035" loading="lazy" decoding="async">
+      <figcaption>WORK SYSTEM: обложка в палитре сайта, состав и покупка в Telegram.</figcaption>
+    </figure>
+
+    <div class="case-block reveal">
+      <h2>Телефон: <em>тот же почерк</em></h2>
+      <div class="case-body">
+        <p>На телефоне портрет переезжает наверх, а текст встаёт под ним, на графите: лицо не перекрыто, заголовок читается. <strong>Меню раскрывается на весь экран,</strong> кнопки крупные, а фильтр кейсов листается пальцем.</p>
+        <p>Анимации учитывают системную настройку «уменьшить движение».</p>
+
+      </div>
+    </div>
+
+    <figure class="case-shot reveal">
+      <img src="images/karina-mobile.webp?v=1"
+           alt="Мобильная версия сайта маркетолога на трёх телефонах: первый экран, открытое меню и каталог кейсов"
+           width="1600" height="1035" loading="lazy" decoding="async">
+      <figcaption>Первый экран, меню и каталог кейсов на телефоне.</figcaption>
+    </figure>
+      <figure class="case-shot reveal">
+      <img src="images/karina-mobile-2.webp?v=1"
+           alt="Мобильная версия сайта маркетолога на трёх телефонах: услуги с ценами, прайс и контакты"
+           width="1600" height="1035" loading="lazy" decoding="async">
+      <figcaption>Услуги, прайс и контакты на телефоне.</figcaption>
+    </figure>
+
+    <div class="case-block reveal">
+      <h2>SEO: <em>каждая страница работает</em></h2>
+      <div class="case-body">
+        <p>Многостраничный сайт сильнее лендинга в поиске: у каждой страницы <strong>своя тема и свой запрос.</strong> Поэтому SEO закладывал вместе со структурой, а не после запуска.</p>
+        <ul class="case-list">
+          <li>Свои title и description: услуги, ниши, Казань и Москва, а в кейсах — и цифры</li>
+          <li>Schema.org под тип страницы: Person и FAQPage на главной, CreativeWork в кейсах, Service с ценами в прайсе, Product у шаблонов</li>
+          <li>Хлебные крошки в разметке внутренних страниц</li>
+          <li>Карта сайта и robots.txt, открытый для поисковиков и ИИ-ботов</li>
+          <li>Шрифт загружается с самого сайта, без Google Fonts</li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="case-shot reveal">
+      <img src="images/karina-contacts.webp?v=1"
+           alt="Страница контактов маркетолога Карины Гришай: портрет крупным планом, заголовок «Обсудим ваш бренд и точку роста» и кнопка Telegram"
+           width="1600" height="1035" loading="lazy" decoding="async">
+      <figcaption>Контакты: один главный способ связи и два запасных.</figcaption>
+    </figure>
+
+    <div class="case-block reveal">
+      <h2>Что <em>получилось</em></h2>
+      <div class="case-body">
+        <p>У Карины есть сайт, который сам работает как её кейс: ясная структура, цифры на виду и единый стиль от портрета до кнопки. Ссылку на нужный проект можно отправить клиенту отдельно — страница расскажет всё сама.</p>
+
+        <div class="case-results case-results--4">
+          <div class="case-result">
+            <b>12 страниц</b>
+            <span>главная, кейсы, прайс, продукты и контакты</span>
+          </div>
+          <div class="case-result">
+            <b>7 кейсов</b>
+            <span>у каждого своя страница и адрес</span>
+          </div>
+          <div class="case-result">
+            <b>1 почерк</b>
+            <span>съёмка, палитра, дизайн и код в одних руках</span>
+          </div>
+          <div class="case-result">
+            <b>SEO</b>
+            <span>свои заголовки и разметка у каждой страницы</span>
+          </div>
+        </div>
+
+        <a class="case-live" href="https://karinagrishay.ru" target="_blank" rel="noopener noreferrer">
+          Открыть karinagrishay.ru
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="case-more reveal">
+      <h2 class="case-more-h">Другие <em>разборы</em></h2>
+      <div class="case-more-grid">
+        <a class="case-more-card" href="case-yana-samoylova.html">
+          <span class="m2-img"><img src="images/yanapro.webp" alt="Кейс Яна Самойлова — лендинг фитнес-тренера в Казани" loading="lazy" decoding="async" width="1600" height="1000"></span>
+          <span class="m2-body"><b>Яна Самойлова</b><span>фитнес-тренер, Казань</span><svg class="m2-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="case-more-card" href="case-gulnara-golosnaya.html">
+          <span class="m2-img"><img src="images/gulnara.webp" alt="Кейс Гульнара Голосная — сайт косметолога в Екатеринбурге" loading="lazy" decoding="async" width="1600" height="1035"></span>
+          <span class="m2-body"><b>Гульнара Голосная</b><span>косметолог, Екатеринбург</span><svg class="m2-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div class="cta-inner">
+        <p class="eyebrow">Следующий проект — ваш</p>
+        <h2 class="h-section">Нужен сайт <em>под задачу?</em></h2>
+        <p class="lede">Расскажите об идее — обсудим структуру, формат и сроки за пару сообщений.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="contacts.html">Обсудить проект
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-ghost" href="portfolio.html">Другие кейсы</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer" role="contentinfo">
+      <nav aria-label="Разделы сайта">
+        <a href="index.html">Главная</a>
+        <a href="portfolio.html">Кейсы</a>
+        <a href="apps.html">Приложения</a>
+        <a href="pricing.html">Прайс</a>
+        <a href="leads-system.html">Система заявок</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="legal-privacy.html">Политика конфиденциальности</a>
+      </nav>
+      <span>© <span class="js-year">2026</span> · Антон Аванзато</span>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<script src="scripts/site.js?v=20261226a"></script>
+<script src="scripts/champagne.js?v=20261211b" defer></script>
+<script src="scripts/case.js?v=20261201g" defer></script>
+</body>
+</html>
