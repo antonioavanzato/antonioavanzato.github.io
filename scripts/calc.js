@@ -2,18 +2,18 @@
    Цены живут только здесь. Заявка — готовый текст в чате или письме: сайт ничего не отправляет и не хранит. */
 (function () {
   var FORMATS = {
-    landing: { name: 'Лендинг', price: 55000 },
-    multi: { name: 'Многостраничный сайт', price: 75000 }
+    landing: { name: 'Лендинг', price: 65000 },
+    multi: { name: 'Многостраничный сайт', price: 95000 }
   };
   var LEADS = {
-    tg: { name: 'Форма + Telegram', price: 12000 },
-    crm: { name: 'Система заявок с админкой', price: 25000 }
+    tg: { name: 'Форма + Telegram', price: 15000 },
+    crm: { name: 'Система заявок с админкой', price: 35000 }
   };
   var TGAPP = {
-    lite: { name: 'Telegram-приложение: визитка', price: 45000 },
-    pro: { name: 'Telegram-приложение с каталогом', price: 90000 }
+    lite: { name: 'Telegram-приложение: визитка', price: 55000 },
+    pro: { name: 'Telegram-приложение с каталогом', price: 120000 }
   };
-  var EDU = { name: 'Платформа для обучения', price: 150000 };
+  var EDU = { name: 'Платформа для обучения', price: 180000 };
   var PHOTO_PRICE = 1000, PHOTO_MAX = 200;
 
   function money(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + ' ₽'; }
