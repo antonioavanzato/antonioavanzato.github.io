@@ -60,7 +60,7 @@ document.documentElement.classList.add('js');try{if(sessionStorage.getItem('nav-
       "description": "Разбор проекта ALGA: сайт авторских туров на Мальдивах с нуля. Кастомный код, свои пресеты и логотип, две языковые версии, CRM с заявками в PWA-админку с push-уведомлениями, мини-приложение в Telegram.",
       "inLanguage": "ru-RU",
       "datePublished": "2026-07-30",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-31",
       "url": "https://antonioavanzato.github.io/case-alga.html",
       "mainEntity": {
         "@id": "https://antonioavanzato.github.io/case-alga.html#project"
@@ -71,7 +71,8 @@ document.documentElement.classList.add('js');try{if(sessionStorage.getItem('nav-
         "https://antonioavanzato.github.io/images/alga-founder.webp",
         "https://antonioavanzato.github.io/images/alga-directions.webp",
         "https://antonioavanzato.github.io/images/alga-finish.webp",
-        "https://antonioavanzato.github.io/images/alga-admin.webp"
+        "https://antonioavanzato.github.io/images/alga-admin.webp",
+        "https://antonioavanzato.github.io/images/alga-admin-stats.webp"
       ],
       "author": {
         "@id": "https://antonioavanzato.github.io/#person"
@@ -167,11 +168,12 @@ document.documentElement.classList.add('js');try{if(sessionStorage.getItem('nav-
         "description": "Индивидуальная разработка для клиента, не продаётся отдельно"
       },
       "featureList": [
-        "Вход по почте и паролю с токеном сессии",
+        "Вход по почте и паролю или по Face ID",
         "Вкладки по статусам со счётчиками и подсветкой новых заявок",
         "Поиск по имени, телефону и услуге, быстрые фильтры по типу тура",
         "Источник заявки: сайт или мини-приложение в Telegram",
-        "Календарь поездок и статистика по заявкам",
+        "Календарь поездок",
+        "Статистика с круговыми графиками: услуги, этапы, источники, доля подтверждённых",
         "Цифра новых заявок на иконке приложения",
         "Карточка заявки с датами, количеством гостей, островом выезда и трансфером",
         "Связь с туристом: WhatsApp, Telegram, звонок, копирование номера",
@@ -433,18 +435,41 @@ document.documentElement.classList.add('js');try{if(sessionStorage.getItem('nav-
           <li>Компактные карточки: сколько дней до поездки, сколько заявка ждёт ответа, даты, гости, число ночей и трансфер</li>
           <li>Видно, откуда пришла заявка: с сайта или из мини-приложения в Telegram</li>
           <li>Поиск по имени, части телефона или услуге и быстрые фильтры по типу тура</li>
-          <li>Заявка открывается на весь экран: связь с туристом в одно касание через WhatsApp, Telegram, звонок или копирование номера, смена статуса одной кнопкой</li>
-          <li>Календарь поездок по дням и статистика: поток заявок, источники, услуги и острова</li>
+          <li>Заявка открывается на весь экран: сверху переключатель статуса, под ним связь с туристом в одно касание — WhatsApp, Telegram, звонок или копирование номера</li>
+          <li>Календарь поездок: цветные точки показывают, что запланировано на каждый день, а завтрашняя поездка отмечена меткой «завтра»</li>
+          <li>Вход по Face ID — без пароля</li>
           <li>Push-уведомление и цифра новых заявок на иконке приложения, обновление жестом «потянуть вниз», удаление с возможностью отменить</li>
         </ul>
       </div>
     </div>
 
     <figure class="case-shot reveal">
-      <img src="images/alga-admin.webp?v=6"
-           alt="PWA-админка ALGA на трёх iPhone: календарь поездок, список новых заявок со вкладками статусов и фильтрами, карточка заявки с кнопками WhatsApp, Telegram и звонка"
+      <img src="images/alga-admin.webp?v=7"
+           alt="PWA-админка ALGA на трёх iPhone: календарь поездок, список новых заявок со счётчиками статусов и фильтрами, карточка заявки со сменой статуса и кнопками WhatsApp, Telegram и звонка"
            width="1600" height="1035" loading="lazy" decoding="async">
-      <figcaption>Календарь поездок, список заявок со вкладками статусов и источником заявки, карточка заявки с деталями тура и связью с туристом в одно касание. Имена и телефоны на скриншотах вымышленные.</figcaption>
+      <figcaption>Новый дизайн: календарь поездок, список заявок и карточка, где статус и связь с туристом стоят сразу под именем. Имена и телефоны на скриншотах вымышленные.</figcaption>
+    </figure>
+
+    <div class="case-block reveal">
+      <h2>Статистика <em>без таблиц</em></h2>
+      <div class="case-body">
+        <p>Раздел статистики отвечает на вопросы владельца <strong>с одного взгляда:</strong>
+          что заказывают, на каком этапе заявки и откуда они приходят — с сайта
+          или из Telegram. Нажатие на часть круга показывает её долю.</p>
+        <ul class="case-list">
+          <li>Период на выбор: 30 дней, 3 месяца, год или всё время</li>
+          <li>Доля подтверждённых заявок по каждому виду услуг</li>
+          <li>Новые заявки за 14 дней и поездки на месяцы вперёд</li>
+          <li>Самые популярные услуги и острова выезда</li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="case-shot reveal">
+      <img src="images/alga-admin-stats.webp?v=1"
+           alt="Статистика в PWA-админке ALGA на трёх iPhone: круговые графики по услугам и этапам, доля подтверждённых заявок и новые заявки за 14 дней"
+           width="1600" height="1035" loading="lazy" decoding="async">
+      <figcaption>Статистика: услуги, этапы, подтверждения и поток заявок. Цифры на скриншотах вымышленные.</figcaption>
     </figure>
 
     <div class="case-block reveal">
