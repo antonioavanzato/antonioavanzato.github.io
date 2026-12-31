@@ -30,7 +30,7 @@ document.documentElement.classList.add('js');try{if(sessionStorage.getItem('nav-
 <meta name="twitter:title" content="PWA и мини-приложения в Telegram — Антон Аванзато">
 <meta name="twitter:description" content="Приложения для бизнеса: PWA и мини-приложения в Telegram — CRM, онлайн-запись, каталог и оплата. Реальные проекты со скриншотами.">
 <meta name="twitter:image" content="https://antonioavanzato.github.io/images/og-apps.jpg">
-<link rel="preload" as="image" href="images/alga-admin.webp" fetchpriority="high">
+<link rel="preload" as="image" href="images/alga-admin.webp?v=7" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/onest-700-cyrillic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/onest-400-cyrillic.woff2" crossorigin>
 <link rel="stylesheet" href="styles/fonts.css?v=20260813a">
@@ -107,14 +107,15 @@ document.documentElement.classList.add('js');try{if(sessionStorage.getItem('nav-
             "description": "Все заявки с сайта и из Telegram в одном приложении на телефоне администратора. Ставится с сайта, без App Store.",
             "image": "https://antonioavanzato.github.io/images/alga-admin.webp",
             "screenshot": [
-              "https://antonioavanzato.github.io/images/alga-admin.webp"
+              "https://antonioavanzato.github.io/images/alga-admin.webp",
+              "https://antonioavanzato.github.io/images/alga-admin-stats.webp"
             ],
             "url": "https://antonioavanzato.github.io/apps.html#alga-crm",
             "sameAs": "https://antonioavanzato.github.io/case-alga.html",
             "featureList": [
               "Вкладки статусов со счётчиками, новые заявки «пульсируют»",
               "Связь с туристом в одно касание: WhatsApp, Telegram, звонок",
-              "Календарь поездок и статистика по источникам",
+              "Календарь поездок и статистика с круговыми графиками",
               "Push-уведомление и цифра заявок на иконке"
             ],
             "creator": {
@@ -580,13 +581,13 @@ document.documentElement.classList.add('js');try{if(sessionStorage.getItem('nav-
     </div>
     <div class="ap-list">
       <article class="ap-card" id="alga-crm" data-type="pwa" data-hz>
-        <div class="ap-media"><div class="ap-frame"><img class="ap-shot is-on" src="images/alga-admin.webp" alt="PWA-админка ALGA на трёх iPhone: календарь поездок, список заявок со статусами и карточка заявки" width="3200" height="2070" loading="eager" decoding="async"></div></div>
+        <div class="ap-media"><div class="ap-frame"><img class="ap-shot is-on" src="images/alga-admin.webp?v=7" alt="PWA-админка ALGA на трёх iPhone: календарь поездок, список заявок со статусами и карточка заявки" width="3200" height="2070" loading="eager" decoding="async"><img class="ap-shot" src="images/alga-admin-stats.webp" alt="Статистика в PWA-админке ALGA: круговые графики, доля подтверждённых заявок и поток за 14 дней" width="3200" height="2070" loading="lazy" decoding="async" aria-hidden="true"></div><div class="ap-dots" role="group" aria-label="Экраны приложения"><button type="button" class="ap-dot is-on" aria-label="Экран 1 из 2" aria-pressed="true"></button><button type="button" class="ap-dot" aria-label="Экран 2 из 2" aria-pressed="false"></button></div></div>
         <div class="ap-body">
           <p class="ap-meta"><span class="ap-tag ap-tag--pwa">PWA · CRM</span><span class="ap-num">01</span></p>
           <h3 class="ap-name">CRM турагентства</h3>
           <p class="ap-client">ALGA · Авторские туры на Мальдивах</p>
           <p class="ap-lede">Все заявки с сайта и из Telegram в одном приложении на телефоне администратора. Ставится с сайта, без App Store.</p>
-          <ul class="ap-feats"><li>Вкладки статусов со счётчиками, новые заявки «пульсируют»</li><li>Связь с туристом в одно касание: WhatsApp, Telegram, звонок</li><li>Календарь поездок и статистика по источникам</li><li>Push-уведомление и цифра заявок на иконке</li></ul>
+          <ul class="ap-feats"><li>Вкладки статусов со счётчиками, новые заявки «пульсируют»</li><li>Связь с туристом в одно касание: WhatsApp, Telegram, звонок</li><li>Календарь поездок и статистика с круговыми графиками</li><li>Push-уведомление и цифра заявок на иконке</li></ul>
           <a class="ap-link" href="case-alga.html">Разбор проекта ALGA <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>

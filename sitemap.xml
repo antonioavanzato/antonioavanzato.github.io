@@ -79,6 +79,7 @@
     <image:image><image:loc>https://antonioavanzato.github.io/images/alga-directions.webp</image:loc></image:image>
     <image:image><image:loc>https://antonioavanzato.github.io/images/alga-finish.webp</image:loc></image:image>
     <image:image><image:loc>https://antonioavanzato.github.io/images/alga-admin.webp</image:loc></image:image>
+    <image:image><image:loc>https://antonioavanzato.github.io/images/alga-admin-stats.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://antonioavanzato.github.io/case-gulnara-golosnaya.html</loc>
@@ -151,6 +152,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://antonioavanzato.github.io/images/alga-admin.webp</image:loc></image:image>
+    <image:image><image:loc>https://antonioavanzato.github.io/images/alga-admin-stats.webp</image:loc></image:image>
     <image:image><image:loc>https://antonioavanzato.github.io/images/alga-tg-app.webp</image:loc></image:image>
     <image:image><image:loc>https://antonioavanzato.github.io/images/yanapro-journal-1.webp</image:loc></image:image>
     <image:image><image:loc>https://antonioavanzato.github.io/images/yana-tg-app.webp</image:loc></image:image>
